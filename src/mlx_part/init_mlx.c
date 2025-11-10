@@ -1,0 +1,88 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   init_mlx.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/20 13:14:16 by iekmen            #+#    #+#             */
+/*   Updated: 2025/11/04 13:40:19 by meaydino         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../include/cub3d.h"
+#include "../../minilibx/mlx.h"
+
+static void	load_textures(t_data *data)
+{
+	int	i;
+
+	i = 0;
+	data->mlx->texture[0].data = mlx_get_data_addr(data->mlx->no_xpm,
+			&data->mlx->texture[0].bbp, &data->mlx->texture[0].size_line,
+			&data->mlx->texture[0].endian);
+	data->mlx->texture[1].data = mlx_get_data_addr(data->mlx->so_xpm,
+			&data->mlx->texture[1].bbp, &data->mlx->texture[1].size_line,
+			&data->mlx->texture[1].endian);
+	data->mlx->texture[2].data = mlx_get_data_addr(data->mlx->we_xpm,
+			&data->mlx->texture[2].bbp, &data->mlx->texture[2].size_line,
+			&data->mlx->texture[2].endian);
+	data->mlx->texture[3].data = mlx_get_data_addr(data->mlx->ea_xpm,
+			&data->mlx->texture[3].bbp, &data->mlx->texture[3].size_line,
+			&data->mlx->texture[3].endian);
+	while (i < 4)
+	{
+		data->mlx->texture[i].width = 64;
+		data->mlx->texture[i].height = 64;
+		i++;
+	}
+}
+
+
+void	render(t_data *data)
+{
+	//raycasting(data);
+	mlx_put_image_to_window(data->mlx->mlx_ptr, data->mlx->win_ptr,
+		data->mlx->image, 0, 0);
+}
+
+static void	init_mlx_v2(t_data *data)
+{
+	int	x;
+	int	y;
+
+	data->mlx->no_xpm = mlx_xpm_file_to_image(data->mlx->mlx_ptr,
+			data->xpm->no_texture, &y, &x);
+	data->mlx->so_xpm = mlx_xpm_file_to_image(data->mlx->mlx_ptr,
+			data->xpm->so_texture, &y, &x);
+	data->mlx->we_xpm = mlx_xpm_file_to_image(data->mlx->mlx_ptr,
+			data->xpm->we_texture, &y, &x);
+	data->mlx->ea_xpm = mlx_xpm_file_to_image(data->mlx->mlx_ptr,
+			data->xpm->ea_texture, &y, &x);
+	if (!data->mlx->no_xpm || !data->mlx->so_xpm
+		|| !data->mlx->we_xpm || !data->mlx->ea_xpm)
+		error_message("mlx_xpm_image failed", data);
+	load_textures(data);
+	init_player(data);
+	render(data);
+	mlx_hook(data->mlx->win_ptr, 2, 1L << 0, key_press, data);
+	mlx_hook(data->mlx->mlx_ptr, 3, 1L << 1, key_release, data);
+	mlx_hook(data->mlx->mlx_ptr, 17, 0, close_window, data);
+	mlx_loop_hook(data->mlx->mlx_ptr, game_loop, data);
+	mlx_loop(data->mlx->mlx_ptr);
+}
+
+void	init_mlx(t_data *data)
+{
+	t_mlx	*mlx;
+
+	mlx = data->mlx;
+	mlx->mlx_ptr = mlx_init();
+	mlx->win_ptr = mlx_new_window(mlx->mlx_ptr, WIDTH, HEIGHT, "Cub3D");
+	mlx->image = mlx_new_image(mlx->mlx_ptr, WIDTH, HEIGHT);
+	mlx->img_data = mlx_get_data_addr(mlx->image, &mlx->bbp, &mlx->size_line,
+			&mlx->endian);
+	if (!mlx->mlx_ptr || !mlx->win_ptr || !mlx->image || !mlx->img_data)
+		error_message("mlx functions failed", data);
+	init_mlx_v2(data);
+}

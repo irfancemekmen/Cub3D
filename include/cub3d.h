@@ -1,0 +1,170 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   cub3d.h                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: iekmen <iekmen@student.42kocaeli.com.tr    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/20 12:14:15 by iekmen            #+#    #+#             */
+/*   Updated: 2025/10/27 15:47:32 by iekmen           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef CUB3D_H
+# define CUB3D_H
+
+# include <unistd.h>
+# include "define.h"
+# include "raycasting.h"
+
+typedef struct s_malloc
+{
+	void			*ptr;
+	struct s_malloc	*next;
+}					t_malloc;
+
+typedef struct s_map
+{
+	int		width;
+	int		height;
+	char	**map;
+}			t_map;
+
+typedef struct s_player
+{
+	float	player_x;
+	float	player_y;
+	char	player_dir;
+}			t_player;
+
+typedef struct s_xpm
+{
+	char	*no_texture;
+	char	*so_texture;
+	char	*we_texture;
+	char	*ea_texture;
+	int		floor[3];
+	int		ceiling[3];
+}			t_xpm;
+
+typedef struct s_texture
+{
+	char	*data;
+	int		width;
+	int		height;
+	int		bbp;
+	int		size_line;
+	int		endian;
+}			t_texture;
+
+
+typedef struct s_mlx
+{
+	void		*mlx_ptr;
+	void		*win_ptr;
+	void		*image;
+	void		*no_xpm;
+	void		*so_xpm;
+	void		*we_xpm;
+	void		*ea_xpm;
+	char		*img_data;
+	int			bbp;
+	int			size_line;
+	int			endian;
+	t_texture	texture[4];
+}				t_mlx;
+
+typedef struct s_vector
+{
+	float	dir_x;
+	float	dir_y;
+	float	plane_x;
+	float	plane_y;
+}			t_vector;
+
+typedef struct s_keys
+{
+	int	w;
+	int	a;
+	int	s;
+	int	d;
+	int	left;
+	int	right;
+}		t_keys;
+
+// typedef struct s_ray
+// {
+// 	double		cam_x;
+// 	double		ray_dir_x;
+// 	double		ray_dir_y;
+// 	int			map_x;
+// 	int			map_y;
+// 	double		delta_dist_x;
+// 	double		delta_dist_y;
+// 	int			hit;
+// 	int			step_x;
+// 	int			step_y;
+// 	double		side_dist_x;
+// 	double		side_dist_y;
+// 	int			side;
+// 	double		perp_wall_dist;
+// 	int			line_height;
+// 	int			draw_start;
+// 	int			draw_end;
+// 	double		wall_x;
+// 	int			tex_x;
+// 	int			tex_y;
+// 	double		tex_pos;
+// 	double		tex_step;
+// 	int			tex_num;
+// }				t_ray;
+
+typedef struct s_data
+{
+	t_map		*map;
+	t_xpm		*xpm;
+	t_mlx		*mlx;
+	t_player	*player;
+	t_vector	*vector;
+	t_keys		*keys;
+}				t_data;
+
+void		error_message(char *message, t_data *data);
+
+void		is_valid_map(char *filename, t_data *data);
+int			floor_or_color(t_data *data, char *line, int *flag);
+
+char		*get_next_line(int fd, int flag);
+
+void		*ft_malloc(size_t size);
+void		free_list(void);
+
+int			fc_atoi(const char *str, t_data *data, int *flag);
+
+void		get_map(const char *filename, t_data *data);
+
+
+//utils
+int 		check_all_character(char c);
+int 		wall_or_floor(t_data *data, int y, int x);
+int 		is_need_trim(char *line);
+t_malloc	**ptr_struct(void);
+
+int			key_press(int keycode, t_data *data);
+int			key_release(int keycode, t_data *data);
+int			close_window(t_data *data);
+int			game_loop(t_data *data);
+void		render(t_data *data);
+
+void		init_mlx(t_data *data);
+int			key_press(int keycode, t_data *data);
+int			key_release(int keycode, t_data *data);
+int			close_window(t_data *data);
+int			game_loop(t_data *data);
+
+void		move_player(t_data *data, int keycode);
+void		init_player(t_data *data);
+
+
+
+#endif
