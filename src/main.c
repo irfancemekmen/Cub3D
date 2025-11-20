@@ -36,6 +36,9 @@ static void	init_data(t_data **data)
 	(*data)->xpm->ceiling[0] = 0;
 	(*data)->xpm->ceiling[1] = 0;
 	(*data)->xpm->ceiling[2] = 0;
+	(*data)->mlx = (t_mlx *)ft_malloc(sizeof(t_mlx));
+	(*data)->vector = (t_vector *)ft_malloc(sizeof(t_vector));
+	(*data)->keys = (t_keys *)ft_malloc(sizeof(t_keys));
 }
 
 void	error_message(char *message, t_data *data)
@@ -75,6 +78,6 @@ int	main(int ac, char **av)
 	init_data(&data);
 	is_valid_map(av[1], data);
 	get_map(av[1], data);
-	//init_mlx(data);
+	init_mlx(data);
 	free_list();
 }

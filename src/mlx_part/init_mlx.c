@@ -41,7 +41,7 @@ static void	load_textures(t_data *data)
 
 void	render(t_data *data)
 {
-	//raycasting(data);
+	raycasting(data);
 	mlx_put_image_to_window(data->mlx->mlx_ptr, data->mlx->win_ptr,
 		data->mlx->image, 0, 0);
 }

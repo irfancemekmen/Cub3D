@@ -42,4 +42,6 @@ typedef struct s_ray
 	int			tex_num;
 }				t_ray;
 
+void	raycasting(t_data *data);
+
 #endif

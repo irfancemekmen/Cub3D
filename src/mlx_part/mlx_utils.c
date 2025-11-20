@@ -74,6 +74,6 @@ int	game_loop(t_data *data)
 		move_player(data, 65361);
 	if (data->keys->right)
 		move_player(data, 65363);
-	// render(data);
+	render(data);
 	return (0);
 }

@@ -15,7 +15,6 @@
 
 # include <unistd.h>
 # include "define.h"
-# include "raycasting.h"
 
 typedef struct s_malloc
 {
@@ -128,6 +127,8 @@ typedef struct s_data
 	t_vector	*vector;
 	t_keys		*keys;
 }				t_data;
+
+# include "raycasting.h"
 
 void		error_message(char *message, t_data *data);
 
