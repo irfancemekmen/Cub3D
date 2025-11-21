@@ -68,26 +68,34 @@ static void	map_len_check(int fd, t_data *data)
 {
 	char	*line;
 	int		flag;
+	int map_start;
 
 	flag = 0;
+	map_start = 0;
 	line = get_next_line(fd, flag);
 	while (line != NULL)
 	{
-		if (line[0] == '\n' || set_direction(data, line) || floor_or_color(data, line, &flag))
+		if(!map_start)
+		{
+			if (line[0] == '\n' || set_direction(data, line) || floor_or_color(data, line, &flag))
+			{
+				free(line);
+				line = get_next_line(fd, flag);
+				if (flag)
+					error_message("RGB error", data);
+				continue;
+			}
+			map_start = 1;
+		}
+		if(is_need_trim(line))
 		{
 			free(line);
-			line = get_next_line(fd, flag);
-			if (flag)
-				error_message("RGB error", data);
-			continue;
+			get_next_line(fd, 1);
+			error_message("Map must be last section!", data);
 		}
-		else if (data->map->width < (int)ft_strlen(line))
-		{
+		if((int)ft_strlen(line) > data->map->width)
 			data->map->width = ft_strlen(line);
-			data->map->height++;
-		}
-		else
-			data->map->height++;
+		data->map->height++;
 		free(line);
 		line = get_next_line(fd, flag);
 	}
