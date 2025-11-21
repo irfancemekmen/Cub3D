@@ -51,6 +51,7 @@ int	fc_atoi(const char *str, t_data *data, int *flag)
 	}
 	return (res);
 }
+
 int	check_all_character(char c)
 {
 	if (c != 'N' && c != 'S' && c != 'W' && c != 'E' && c != '1' && c != '0'
@@ -58,6 +59,7 @@ int	check_all_character(char c)
 		return (1);
 	return (0);
 }
+
 int	wall_or_floor(t_data *data, int y, int x)
 {
 	if (!data->map->map[y]) // haritanın dışına 0 konulduğunda y + 1 bakmaka çalıştığı için seg yiyordu.
@@ -68,6 +70,7 @@ int	wall_or_floor(t_data *data, int y, int x)
 		return (0);
 	return (1);
 }
+
 int	is_need_trim(char *line)
 {
 	int	i;

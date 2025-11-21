@@ -6,7 +6,7 @@
 /*   By: iekmen <iekmen@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/20 14:27:53 by iekmen            #+#    #+#             */
-/*   Updated: 2025/11/21 12:41:29 by iekmen           ###   ########.fr       */
+/*   Updated: 2025/11/21 13:34:49 by iekmen           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -265,7 +265,7 @@ static void	draw_vertical_line(t_data *data, int x, t_ray *ray)
     // Duvar çizimi (texture ile)
     while (y <= ray->draw_end)
     {
-        ray->tex_y = (int)ray->tex_pos & 63; // 63 = 64-1, texture boyutu
+        ray->tex_y = (int)ray->tex_pos & 255; // 63 = 64-1, texture boyutu
         ray->tex_pos += ray->tex_step;
         color = get_texture_color(data, ray->tex_num, ray->tex_x, ray->tex_y);
         put_pixel(data, x, y, color);
@@ -285,7 +285,7 @@ void	raycasting(t_data *data)
 	int		x;
 
 	x = 0;
-	while (x < WIDTH)
+	while (x <= WIDTH)
 	{
 		init_ray(data, &ray, x);
 		perform_dda(data, &ray);
