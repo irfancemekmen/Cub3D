@@ -6,7 +6,7 @@
 /*   By: iekmen <iekmen@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/20 14:27:53 by iekmen            #+#    #+#             */
-/*   Updated: 2025/10/29 17:06:10 by iekmen           ###   ########.fr       */
+/*   Updated: 2025/11/21 12:41:29 by iekmen           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -247,15 +247,19 @@ int get_texture_color(t_data *data, int tex_num, int tex_x, int tex_y)
     return (*(int*)(data->mlx->texture[tex_num].data + pixel_index));
 }
 
-static void	draw_vertical_line(t_data *data, int x, t_ray *ray) // BU HATALI
+static void	draw_vertical_line(t_data *data, int x, t_ray *ray)
 {
 	int	y;
 	int	color;
-
+	int	ceiling;
+	int	floor;
+	
+	ceiling = create_rgb(data->xpm->ceiling[0], data->xpm->ceiling[1], data->xpm->ceiling[2]);
+	floor = create_rgb(data->xpm->floor[0], data->xpm->floor[1], data->xpm->floor[2]);
 	y = 0;
 	while (y < ray->draw_start)
     {
-        put_pixel(data, x, y, 0x87CEEB);
+        put_pixel(data, x, y, ceiling);
         y++;
     }
     // Duvar çizimi (texture ile)
@@ -270,7 +274,7 @@ static void	draw_vertical_line(t_data *data, int x, t_ray *ray) // BU HATALI
     // Zemin çizimi
     while (y < HEIGHT)
     {
-        put_pixel(data, x, y, 0x006400);
+        put_pixel(data, x, y, floor);
         y++;
     }
 }

@@ -6,7 +6,7 @@
 /*   By: iekmen <iekmen@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/20 12:14:15 by iekmen            #+#    #+#             */
-/*   Updated: 2025/10/27 15:47:32 by iekmen           ###   ########.fr       */
+/*   Updated: 2025/11/21 12:39:29 by iekmen           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -165,6 +165,8 @@ int			game_loop(t_data *data);
 
 void		move_player(t_data *data, int keycode);
 void		init_player(t_data *data);
+
+int			create_rgb(int r, int g, int b);
 
 
 

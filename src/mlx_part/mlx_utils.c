@@ -6,7 +6,7 @@
 /*   By: iekmen <iekmen@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/21 14:12:50 by iekmen            #+#    #+#             */
-/*   Updated: 2025/10/27 14:42:53 by iekmen           ###   ########.fr       */
+/*   Updated: 2025/11/21 12:12:52 by iekmen           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,12 +52,8 @@ int	key_release(int keycode, t_data *data)
 
 int	close_window(t_data *data)
 {
-	mlx_destroy_image(data->mlx->mlx_ptr, data->mlx->image);
-	mlx_destroy_window(data->mlx->mlx_ptr, data->mlx->win_ptr);
-	mlx_destroy_display(data->mlx->mlx_ptr);
-	free(data->mlx->mlx_ptr);
-	free_list();
-	exit(1);
+	error_message("ESC basildi!", data);
+	return (1);
 }
 
 int	game_loop(t_data *data)

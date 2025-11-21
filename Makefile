@@ -17,6 +17,7 @@ SRC_FILES = main.c							\
 			ft_malloc/ft_malloc_util.c		\
 			map_checker/set_f_c.c			\
 			utils/utils.c					\
+			utils/utils2.c					\
 			parser/parser.c					\
 			mlx_part/init_mlx.c				\
 			mlx_part/mlx_utils.c			\

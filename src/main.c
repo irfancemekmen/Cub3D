@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
+/*   By: iekmen <iekmen@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:54:47 by iekmen            #+#    #+#             */
-/*   Updated: 2025/11/04 13:39:09 by meaydino         ###   ########.fr       */
+/*   Updated: 2025/11/21 12:16:37 by iekmen           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,7 @@ static void	init_data(t_data **data)
 	(*data)->xpm->ceiling[1] = 0;
 	(*data)->xpm->ceiling[2] = 0;
 	(*data)->mlx = (t_mlx *)ft_malloc(sizeof(t_mlx));
+	(*data)->mlx->mlx_ptr = NULL;
 	(*data)->vector = (t_vector *)ft_malloc(sizeof(t_vector));
 	(*data)->keys = (t_keys *)ft_malloc(sizeof(t_keys));
 }
@@ -63,6 +64,7 @@ void	error_message(char *message, t_data *data)
 				mlx_destroy_image(data->mlx->mlx_ptr, data->mlx->we_xpm);
 			if (data->mlx->mlx_ptr)
 				mlx_destroy_display(data->mlx->mlx_ptr);
+			free(data->mlx->mlx_ptr);
 		}
 		free_list();
 	}
