@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   mlx_utils.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
+/*   By: iekmen <iekmen@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/21 14:12:50 by iekmen            #+#    #+#             */
-/*   Updated: 2025/11/21 13:51:19 by meaydino         ###   ########.fr       */
+/*   Updated: 2025/11/24 12:17:00 by iekmen           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,20 +56,20 @@ int	close_window(t_data *data)
 	return (1);
 }
 
-int	game_loop(t_data *data)
-{
-	if (data->keys->w)
-		move_player(data, 119);
-	if (data->keys->s)
-		move_player(data, 115);
-	if (data->keys->a)
-		move_player(data, 97);
-	if (data->keys->d)
-		move_player(data, 100);
-	if (data->keys->left)
-		move_player(data, 65361);
-	if (data->keys->right)
-		move_player(data, 65363);
-	render(data);
-	return (0);
-}
+// int	game_loop(t_data *data)
+// {
+// 	if (data->keys->w)
+// 		move_player(data, 119);
+// 	if (data->keys->s)
+// 		move_player(data, 115);
+// 	if (data->keys->a)
+// 		move_player(data, 97);
+// 	if (data->keys->d)
+// 		move_player(data, 100);
+// 	if (data->keys->left)
+// 		move_player(data, 65361);
+// 	if (data->keys->right)
+// 		move_player(data, 65363);
+// 	render(data);
+// 	return (0);
+// }

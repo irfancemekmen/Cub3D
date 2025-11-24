@@ -6,7 +6,7 @@
 /*   By: iekmen <iekmen@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/20 13:14:16 by iekmen            #+#    #+#             */
-/*   Updated: 2025/11/21 12:34:29 by iekmen           ###   ########.fr       */
+/*   Updated: 2025/11/24 12:17:20 by iekmen           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,11 +65,11 @@ static void	init_mlx_v2(t_data *data)
 	load_textures(data);
 	init_player(data);
 	render(data);
-	mlx_hook(data->mlx->win_ptr, 2, 1L << 0, key_press, data);
-	mlx_hook(data->mlx->win_ptr, 3, 1L << 1, key_release, data);
-	mlx_hook(data->mlx->win_ptr, 17, 0, close_window, data);
-	mlx_loop_hook(data->mlx->mlx_ptr, game_loop, data);
-	mlx_loop(data->mlx->mlx_ptr);
+	// mlx_hook(data->mlx->win_ptr, 2, 1L << 0, key_press, data);
+	// mlx_hook(data->mlx->win_ptr, 3, 1L << 1, key_release, data);
+	// mlx_hook(data->mlx->win_ptr, 17, 0, close_window, data);
+	// mlx_loop_hook(data->mlx->mlx_ptr, game_loop, data);
+	// mlx_loop(data->mlx->mlx_ptr);
 }
 
 void	init_mlx(t_data *data)
