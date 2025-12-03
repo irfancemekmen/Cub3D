@@ -1,15 +1,3 @@
-/* ************************************************************************************** */
-/*                                                                                        */
-/*                                                                   :::      ::::::::    */
-/*   parser.c                                                      :+:      :+:    :+:    */
-/*                                                               +:+ +:+         +:+      */
-/*   By: iekmen <iekmen@student.42kocaeli.com.tr>              +#+  +:+       +#+         */
-/*                                                           +#+#+#+#+#+   +#+            */
-/*   Created: 2025/10/11 14:54:13 by iekmen                       #+#    #+#              */
-/*   Updated: 2025/10/11 14:54:13 by iekmen                      ###   ########.tr        */
-/*                                                                                        */
-/* ************************************************************************************** */
-
 #include "../../include/cub3d.h"
 #include "../../libft/libft.h"
 #include <fcntl.h>
@@ -46,32 +34,33 @@ static void	check_walls(t_data *data)
 
 static void	player_position(t_data *data)
 {
-	int y;
-	int x;
-	int player_count;
+	int	y;
+	int	x;
+	int	player_count;
 
 	y = -1;
 	player_count = 0;
-	while(data->map->map[++y])
+	while (data->map->map[++y])
 	{
 		x = -1;
-		while(data->map->map[y][++x])
+		while (data->map->map[y][++x])
 		{
-			if(data->map->map[y][x] == 'N' || data->map->map[y][x] == 'S' 
+			if (data->map->map[y][x] == 'N' || data->map->map[y][x] == 'S'
 				|| data->map->map[y][x] == 'E' || data->map->map[y][x] == 'W')
 			{
 				player_count++;
-				if(player_count != 1)
-					error_message("Map must have exactly one player position", data);
+				if (player_count != 1)
+					error_message("Map must have one player position", data);
 				data->player->player_x = (float)x + 0.5;
 				data->player->player_y = (float)y + 0.5;
 				data->player->player_dir = data->map->map[y][x];
 			}
 		}
 	}
-	if(player_count == 0)
+	if (player_count == 0)
 		error_message("Map must have exactly one player position", data);
 }
+
 static void	fill_line_into_map(char *line, t_data *data, int i)
 {
 	int	j;
@@ -82,10 +71,10 @@ static void	fill_line_into_map(char *line, t_data *data, int i)
 		data->map->map[i][j] = line[j];
 		j++;
 	}
-	if(data->map->width > (int)ft_strlen(line))
+	if (data->map->width > (int)ft_strlen(line))
 	{
 		j = (int)ft_strlen(line);
-		while(j < data->map->width - 1)
+		while (j < data->map->width - 1)
 			data->map->map[i][j++] = ' ';
 	}
 	data->map->map[i][j] = '\0';
@@ -118,14 +107,15 @@ static void	read_map_line(int fd, t_data *data)
 	data->map->map[i] = NULL;
 }
 
-void    get_map(const char *filename, t_data *data)
+void	get_map(const char *filename, t_data *data)
 {
-    int	fd;
+	int	fd;
 
 	fd = open(filename, O_RDONLY);
 	if (fd < 0)
 		error_message("Failed to open map file", data);
-	data->map->map = (char **)ft_malloc(sizeof(char *) * (data->map->height + 1));
+	data->map->map = (char **)ft_malloc(sizeof(char *)
+			* (data->map->height + 1));
 	read_map_line(fd, data);
 	check_walls(data);
 	player_position(data);

@@ -1,7 +1,6 @@
 #include "../../include/cub3d.h"
 
-
-static void	init_player_EW(t_data *data)
+static void	init_player_ew(t_data *data)
 {
 	if (data->player->player_dir == 'E')
 	{
@@ -36,5 +35,5 @@ void	init_player(t_data *data)
 		data->vector->plane_y = 0.0;
 	}
 	else if (data->player->player_dir == 'E' || data->player->player_dir == 'W')
-		init_player_EW(data);
+		init_player_ew(data);
 }

@@ -1,15 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   init_mlx.c                                         :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: iekmen <iekmen@student.42kocaeli.com.tr    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/10/20 13:14:16 by iekmen            #+#    #+#             */
-/*   Updated: 2025/11/21 12:34:29 by iekmen           ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "../../include/cub3d.h"
 #include "../../minilibx/mlx.h"
 
@@ -32,12 +20,11 @@ static void	load_textures(t_data *data)
 			&data->mlx->texture[3].endian);
 	while (i < 4)
 	{
-		data->mlx->texture[i].width = 64;
-		data->mlx->texture[i].height = 64;
+		data->mlx->texture[i].width = 128;
+		data->mlx->texture[i].height = 128;
 		i++;
 	}
 }
-
 
 void	render(t_data *data)
 {
@@ -84,5 +71,9 @@ void	init_mlx(t_data *data)
 			&mlx->endian);
 	if (!mlx->mlx_ptr || !mlx->win_ptr || !mlx->image || !mlx->img_data)
 		error_message("mlx functions failed", data);
+	data->xpm->rgb_ceiling = create_rgb(data->xpm->ceiling[0],
+			data->xpm->ceiling[1], data->xpm->ceiling[2]);
+	data->xpm->rgb_floor = create_rgb(data->xpm->floor[0],
+			data->xpm->floor[1], data->xpm->floor[2]);
 	init_mlx_v2(data);
 }

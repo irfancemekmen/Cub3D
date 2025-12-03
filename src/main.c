@@ -1,15 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   main.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: iekmen <iekmen@student.42kocaeli.com.tr    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/10/27 14:54:47 by iekmen            #+#    #+#             */
-/*   Updated: 2025/11/21 12:16:37 by iekmen           ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "../include/cub3d.h"
 #include "../libft/libft.h"
 #include "../minilibx/mlx.h"
@@ -81,5 +69,4 @@ int	main(int ac, char **av)
 	is_valid_map(av[1], data);
 	get_map(av[1], data);
 	init_mlx(data);
-	free_list();
 }

@@ -6,15 +6,15 @@
 /*   By: iekmen <iekmen@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/20 15:00:39 by iekmen            #+#    #+#             */
-/*   Updated: 2025/10/20 15:03:52 by iekmen           ###   ########.fr       */
+/*   Updated: 2025/11/24 12:26:53 by iekmen           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef DEFINE_H
 # define DEFINE_H
 
-# define WIDTH		1600
-# define HEIGHT		1200
+# define WIDTH		1920
+# define HEIGHT		1080
 
 # define ESC		65307
 # define KEY_W		119

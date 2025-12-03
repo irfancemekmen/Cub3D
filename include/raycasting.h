@@ -1,14 +1,14 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   raycasting.h                                       :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: iekmen <iekmen@student.42kocaeli.com.tr    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/10/20 15:42:04 by iekmen            #+#    #+#             */
-/*   Updated: 2025/10/27 15:08:54 by iekmen           ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
+/* ************************************************************************************** */
+/*                                                                                        */
+/*                                                                   :::      ::::::::    */
+/*   raycasting.h                                                  :+:      :+:    :+:    */
+/*                                                               +:+ +:+         +:+      */
+/*   By: irfancemekmen <irfancemekmen@student.42istanbu        +#+  +:+       +#+         */
+/*                                                           +#+#+#+#+#+   +#+            */
+/*   Created: 0005/10/27 15:08:54 by men                          #+#    #+#              */
+/*   Updated: 2025/12/03 14:31:24 by irfancemekm                 ###   ########.tr        */
+/*                                                                                        */
+/* ************************************************************************************** */
 
 #ifndef RAYCASTING_H
 # define RAYCASTING_H
@@ -43,5 +43,16 @@ typedef struct s_ray
 }				t_ray;
 
 void	raycasting(t_data *data);
+void	put_pixel(t_data *data, int x, int y, int color);
+int		get_texture_color(t_data *data, int tex_num, int tex_x, int tex_y);
+void	calcu_wall_dist(t_data *data, t_ray *ray);
+void	calcu_text_map(t_data *data, t_ray *ray);
+void	draw_vertical(t_data *data, int x, t_ray *ray);
+void	move_player_r(t_data *data);
+void	move_player_l(t_data *data);
+
+
+
+
 
 #endif

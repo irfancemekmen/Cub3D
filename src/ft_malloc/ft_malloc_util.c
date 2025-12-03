@@ -12,7 +12,7 @@
 
 #include "../../include/cub3d.h"
 #include "../../libft/libft.h"
-#include<stdlib.h>
+#include <stdlib.h>
 
 t_malloc	**ptr_struct(void)
 {
