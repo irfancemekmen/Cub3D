@@ -1,0 +1,80 @@
+#include "../../include/cub3d.h"
+#include "../../libft/libft.h"
+#include <math.h>
+#include <stdio.h>
+
+void	move_player_w(t_data *data)
+{
+	double	new_x;
+	double	new_y;
+
+	new_x = data->player->player_x + data->vector->dir_x * MOVE_SPEED;
+	new_y = data->player->player_y + data->vector->dir_y * MOVE_SPEED;
+	if (data->map->map[(int)new_y][(int)new_x] != '1' &&
+		data->map->map[(int)new_y][(int)new_x] != ' ')
+	{
+		data->player->player_x = new_x;
+		data->player->player_y = new_y;
+	}
+}
+
+void	move_player_s(t_data *data)
+{
+	double	new_x;
+	double	new_y;
+
+	new_x = data->player->player_x - data->vector->dir_x * MOVE_SPEED;
+	new_y = data->player->player_y - data->vector->dir_y * MOVE_SPEED;
+	if (data->map->map[(int)new_y][(int)new_x] != '1' &&
+		data->map->map[(int)new_y][(int)new_x] != ' ')
+	{
+		data->player->player_x = new_x;
+		data->player->player_y = new_y;
+	}
+}
+
+void	move_player_a(t_data *data)
+{
+	double	new_x;
+	double	new_y;
+
+	new_x = data->player->player_x + data->vector->dir_y * MOVE_SPEED;
+	new_y = data->player->player_y - data->vector->dir_x * MOVE_SPEED;
+	if (data->map->map[(int)new_y][(int)new_x] != '1'
+		&& data->map->map[(int)new_y][(int)new_x] != ' ')
+	{
+		data->player->player_x = new_x;
+		data->player->player_y = new_y;
+	}
+}
+
+void	move_player_d(t_data *data)
+{
+	double	new_x;
+	double	new_y;
+
+	new_x = data->player->player_x - data->vector->dir_y * MOVE_SPEED;
+	new_y = data->player->player_y + data->vector->dir_x * MOVE_SPEED;
+	if (data->map->map[(int)new_y][(int)new_x] != '1'
+	&& data->map->map[(int)new_y][(int)new_x] != ' ')
+	{
+		data->player->player_x = new_x;
+		data->player->player_y = new_y;
+	}
+}
+
+void	move_player(t_data *data, int keycode)
+{
+	if (keycode == KEY_W)
+		move_player_w(data);
+	else if (keycode == KEY_S)
+		move_player_s(data);
+	else if (keycode == KEY_A)
+		move_player_a(data);
+	else if (keycode == KEY_D)
+		move_player_d(data);
+	else if (keycode == KEY_RIGHT)
+		move_player_r(data);
+	else if (keycode == KEY_LEFT)
+		move_player_l(data);
+}

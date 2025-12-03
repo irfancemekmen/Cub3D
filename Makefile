@@ -10,19 +10,24 @@ OBJ_DIR = build/
 LIBFT_DIR = libft/
 MLX_DIR = minilibx/
 
-SRC_FILES = main.c							\
-			get_next_line/get_next_line.c	\
-			map_checker/map_checker.c		\
-			ft_malloc/ft_malloc.c			\
-			ft_malloc/ft_malloc_util.c		\
-			map_checker/set_f_c.c			\
-			utils/utils.c					\
-			utils/utils2.c					\
-			parser/parser.c					\
-			mlx_part/init_mlx.c				\
-			mlx_part/mlx_utils.c			\
-			mlx_part/set_player.c			\
-			mlx_part/raycasting.c
+SRC_FILES = main.c								\
+			get_next_line/get_next_line.c		\
+			map_checker/map_checker.c			\
+			ft_malloc/ft_malloc.c				\
+			ft_malloc/ft_malloc_util.c			\
+			map_checker/set_f_c.c				\
+			utils/utils.c						\
+			utils/utils2.c						\
+			parser/parser.c						\
+			mlx_part/calculate_wall_distance.c	\
+			mlx_part/init_mlx.c					\
+			mlx_part/mlx_utils.c				\
+			mlx_part/move_player.c				\
+			mlx_part/move_player_v2.c				\
+			mlx_part/raycasting.c				\
+			mlx_part/set_draw_color.c			\
+			mlx_part/set_player.c
+
 
 
 SRCS = $(addprefix $(SRC_DIR), $(SRC_FILES))

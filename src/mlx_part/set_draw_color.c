@@ -19,17 +19,18 @@ void	put_pixel(t_data *data, int x, int y, int color)
 	if (x < 0 || x >= WIDTH || y < 0 || y >= HEIGHT)
 		return ;
 	pixel_index = (y * data->mlx->size_line) + (x * (data->mlx->bbp / 8));
-	*(int*)(data->mlx->img_data + pixel_index) = color;
+	*(int *)(data->mlx->img_data + pixel_index) = color;
 }
 
 int	get_texture_color(t_data *data, int tex_num, int tex_x, int tex_y)
 {
 	int	pixel_index;
 
-	if (tex_num < 0 || tex_num > 3 || tex_y < 0 || tex_y < 0 
+	if (tex_num < 0 || tex_num > 3 || tex_y < 0 || tex_y < 0
 		|| tex_x >= data->mlx->texture[tex_num].width
 		|| tex_y >= data->mlx->texture[tex_num].height)
 		return (0x000000);
-	pixel_index = (tex_y * data->mlx->texture[tex_num].size_line) + (tex_x * (data->mlx->texture[tex_num].bbp / 8));
-	return (*(int*)(data->mlx->texture[tex_num].data + pixel_index));
+	pixel_index = (tex_y * data->mlx->texture[tex_num].size_line)
+		+ (tex_x * (data->mlx->texture[tex_num].bbp / 8));
+	return (*(int *)(data->mlx->texture[tex_num].data + pixel_index));
 }

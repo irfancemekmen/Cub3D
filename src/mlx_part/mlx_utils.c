@@ -56,20 +56,20 @@ int	close_window(t_data *data)
 	return (1);
 }
 
-// int	game_loop(t_data *data)
-// {
-// 	if (data->keys->w)
-// 		move_player(data, 119);
-// 	if (data->keys->s)
-// 		move_player(data, 115);
-// 	if (data->keys->a)
-// 		move_player(data, 97);
-// 	if (data->keys->d)
-// 		move_player(data, 100);
-// 	if (data->keys->left)
-// 		move_player(data, 65361);
-// 	if (data->keys->right)
-// 		move_player(data, 65363);
-// 	render(data);
-// 	return (0);
-// }
+int	game_loop(t_data *data)
+{
+	if (data->keys->w)
+		move_player(data, 119);
+	if (data->keys->s)
+		move_player(data, 115);
+	if (data->keys->a)
+		move_player(data, 97);
+	if (data->keys->d)
+		move_player(data, 100);
+	if (data->keys->left)
+		move_player(data, 65361);
+	if (data->keys->right)
+		move_player(data, 65363);
+	render(data);
+	return (0);
+}

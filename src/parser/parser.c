@@ -118,6 +118,7 @@ static void	read_map_line(int fd, t_data *data)
 	data->map->map[i] = NULL;
 }
 
+
 void    get_map(const char *filename, t_data *data)
 {
     int	fd;
