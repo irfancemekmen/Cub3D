@@ -1,18 +1,3 @@
-/* ************************************************************************************** */
-/*                                                                                        */
-/*                                                                   :::      ::::::::    */
-/*   utils.c                                                       :+:      :+:    :+:    */
-/*                                                               +:+ +:+
-	+:+      */
-/*   By: iekmen <iekmen@student.42kocaeli.com.tr>              +#+  +:+
-	+#+         */
-/*                                                           +#+#+#+#+#+
-	+#+            */
-/*   Created: 2025/10/11 12:41:44 by iekmen                       #+#    #+#              */
-/*   Updated: 2025/10/11 12:41:44 by iekmen                      ###   ########.tr        */
-/*                                                                                        */
-/* ************************************************************************************** */
-
 #include "../../include/cub3d.h"
 #include "../../libft/libft.h"
 #include <stdlib.h>
@@ -62,7 +47,7 @@ int	check_all_character(char c)
 
 int	wall_or_floor(t_data *data, int y, int x)
 {
-	if (!data->map->map[y]) // haritanın dışına 0 konulduğunda y + 1 bakmaka çalıştığı için seg yiyordu.
+	if (!data->map->map[y])
 		return (1);
 	if (data->map->map[y][x] == '1' || data->map->map[y][x] == 'N'
 		|| data->map->map[y][x] == 'S' || data->map->map[y][x] == 'W'

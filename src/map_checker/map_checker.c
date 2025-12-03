@@ -52,38 +52,40 @@ static int	set_direction(t_data *data, char *line)
 	return (0);
 }
 
-static void map_len_process(char *line, t_data *data, int fd)
+static void	map_len_process(char *line, t_data *data, int fd)
 {
-	if(line[0] != '\n' && is_need_trim(line))
+	if (line[0] != '\n' && is_need_trim(line))
 	{
 		free(line);
 		get_next_line(fd, 1);
 		error_message("Map must be last section!", data);
 	}
-	if((int)ft_strlen(line) > data->map->width)
+	if ((int)ft_strlen(line) > data->map->width)
 		data->map->width = ft_strlen(line);
 	data->map->height++;
 }
-static void map_len_check(int fd, t_data *data)
+
+static void	map_len_check(int fd, t_data *data)
 {
-	char *line;
-	int flag;
-	int map_start;
+	char	*line;
+	int		flag;
+	int		map_start;
 
 	flag = 0;
 	map_start = 0;
 	line = get_next_line(fd, flag);
-	while(line)
+	while (line)
 	{
-		if(!map_start)
+		if (!map_start)
 		{
-			if(line[0] == '\n' || set_direction(data, line) || floor_or_color(data, line, &flag))
+			if (line[0] == '\n' || set_direction(data, line)
+				|| floor_or_color(data, line, &flag))
 			{
 				free(line);
 				line = get_next_line(fd, flag);
-				if(flag)
+				if (flag)
 					error_message("RGB error", data);
-				continue;
+				continue ;
 			}
 			map_start = 1;
 		}

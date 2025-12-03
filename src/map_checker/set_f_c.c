@@ -1,26 +1,15 @@
-/* ************************************************************************************** */
-/*                                                                                        */
-/*                                                                   :::      ::::::::    */
-/*   set_f_c.c                                                     :+:      :+:    :+:    */
-/*                                                               +:+ +:+         +:+      */
-/*   By: iekmen <iekmen@student.42kocaeli.com.tr>              +#+  +:+       +#+         */
-/*                                                           +#+#+#+#+#+   +#+            */
-/*   Created: 2025/10/11 12:33:41 by iekmen                       #+#    #+#              */
-/*   Updated: 2025/10/11 12:33:41 by iekmen                      ###   ########.tr        */
-/*                                                                                        */
-/* ************************************************************************************** */
-
 #include "../../include/cub3d.h"
 #include "../../libft/libft.h"
 #include <stdio.h>
 
-static int rgb_control(int rgb, int *flag)
+static int	rgb_control(int rgb, int *flag)
 {
-	if(rgb >= 0 && rgb <= 255)
-		return(0);
+	if (rgb >= 0 && rgb <= 255)
+		return (0);
 	(*flag) = 1;
-	return(1);
+	return (1);
 }
+
 static void	set_floor(t_data *data, char *line, int *flag)
 {
 	line++;
@@ -39,7 +28,6 @@ static void	set_floor(t_data *data, char *line, int *flag)
 	if (data->xpm->floor[2] == -1 || rgb_control(data->xpm->floor[2], flag))
 		return ;
 }
-
 
 static void	set_ceiling(t_data *data, char *line, int *flag)
 {
