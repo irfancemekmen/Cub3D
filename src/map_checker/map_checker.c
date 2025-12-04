@@ -2,9 +2,8 @@
 #include "../../libft/libft.h"
 #include <fcntl.h>
 #include <stdlib.h>
-#include <stdio.h>
 
-static char	*set_texture(char *line)
+char	*set_texture(char *line)
 {
 	char	*str;
 	int		i;
@@ -23,35 +22,6 @@ static char	*set_texture(char *line)
 	return (str);
 }
 
-static int	set_direction(t_data *data, char *line)
-{
-	if (!ft_strncmp(line, "NO", 2))
-	{
-		line += 3;
-		data->xpm->no_texture = set_texture(line);
-		return (1);
-	}
-	else if (!ft_strncmp(line, "SO", 2))
-	{
-		line += 3;
-		data->xpm->so_texture = set_texture(line);
-		return (1);
-	}
-	else if (!ft_strncmp(line, "WE", 2))
-	{
-		line += 3;
-		data->xpm->we_texture = set_texture(line);
-		return (1);
-	}
-	else if (!ft_strncmp(line, "EA", 2))
-	{
-		line += 3;
-		data->xpm->ea_texture = set_texture(line);
-		return (1);
-	}
-	return (0);
-}
-
 static void	map_len_process(char *line, t_data *data, int fd)
 {
 	if (line[0] != '\n' && is_need_trim(line))
@@ -63,6 +33,20 @@ static void	map_len_process(char *line, t_data *data, int fd)
 	if ((int)ft_strlen(line) > data->map->width)
 		data->map->width = ft_strlen(line);
 	data->map->height++;
+}
+
+static int	handle_before_map(char **line, t_data *data, int *flag, int fd)
+{
+	if ((*line)[0] == '\n' || set_direction(data, *line) || floor_or_color(data,
+			*line, flag))
+	{
+		free(*line);
+		*line = get_next_line(fd, *flag);
+		if (*flag)
+			error_message("RGB error", data);
+		return (1);
+	}
+	return (0);
 }
 
 static void	map_len_check(int fd, t_data *data)
@@ -78,15 +62,8 @@ static void	map_len_check(int fd, t_data *data)
 	{
 		if (!map_start)
 		{
-			if (line[0] == '\n' || set_direction(data, line)
-				|| floor_or_color(data, line, &flag))
-			{
-				free(line);
-				line = get_next_line(fd, flag);
-				if (flag)
-					error_message("RGB error", data);
+			if (handle_before_map(&line, data, &flag, fd))
 				continue ;
-			}
 			map_start = 1;
 		}
 		map_len_process(line, data, fd);

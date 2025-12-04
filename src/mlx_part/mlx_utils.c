@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   mlx_utils.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: iekmen <iekmen@student.42kocaeli.com.tr    +#+  +:+       +#+        */
+/*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/21 14:12:50 by iekmen            #+#    #+#             */
-/*   Updated: 2025/11/24 12:17:00 by iekmen           ###   ########.fr       */
+/*   Updated: 2025/12/04 12:33:26 by meaydino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ int	key_release(int keycode, t_data *data)
 
 int	close_window(t_data *data)
 {
-	error_message("ESCLER GELDİ", data);
+	error_message("", data);
 	return (1);
 }
 

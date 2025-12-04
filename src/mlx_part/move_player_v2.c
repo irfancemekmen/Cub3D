@@ -1,4 +1,5 @@
 #include "../../include/cub3d.h"
+#include <math.h>
 
 void	move_player_r(t_data *data)
 {

@@ -2,7 +2,6 @@
 #include "../../libft/libft.h"
 #include <fcntl.h>
 #include <stdlib.h>
-#include <stdio.h>
 
 static void	check_walls(t_data *data)
 {

@@ -1,7 +1,5 @@
 #include "../../include/cub3d.h"
 #include "../../libft/libft.h"
-#include <math.h>
-#include <stdio.h>
 
 void	move_player_w(t_data *data)
 {

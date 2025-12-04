@@ -3,14 +3,15 @@ SO textures/so.xpm
 EA textures/ea.xpm
 WE textures/we.xpm
 
-F 25,100,0
 C 225,30,100
+F 25,100,0
 
-111111
+111011
 100001
 100101
-11N001
+110001
 111111
 1 11 1
+
 
 

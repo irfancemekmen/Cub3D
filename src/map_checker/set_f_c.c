@@ -1,6 +1,5 @@
 #include "../../include/cub3d.h"
 #include "../../libft/libft.h"
-#include <stdio.h>
 
 static int	rgb_control(int rgb, int *flag)
 {
@@ -58,6 +57,35 @@ int	floor_or_color(t_data *data, char *line, int *flag)
 	else if (!ft_strncmp(line, "C", 1))
 	{
 		set_ceiling(data, line, flag);
+		return (1);
+	}
+	return (0);
+}
+
+int	set_direction(t_data *data, char *line)
+{
+	if (!ft_strncmp(line, "NO", 2))
+	{
+		line += 3;
+		data->xpm->no_texture = set_texture(line);
+		return (1);
+	}
+	else if (!ft_strncmp(line, "SO", 2))
+	{
+		line += 3;
+		data->xpm->so_texture = set_texture(line);
+		return (1);
+	}
+	else if (!ft_strncmp(line, "WE", 2))
+	{
+		line += 3;
+		data->xpm->we_texture = set_texture(line);
+		return (1);
+	}
+	else if (!ft_strncmp(line, "EA", 2))
+	{
+		line += 3;
+		data->xpm->ea_texture = set_texture(line);
 		return (1);
 	}
 	return (0);

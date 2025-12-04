@@ -1,7 +1,7 @@
 NAME = cub3d
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror -g
+CFLAGS = -Wall -Wextra -Werror
 LIBS = -Lmlx_linux -lmlx -lXext -lX11 -lm -lz
 
 SRC_DIR = src/
