@@ -18,7 +18,7 @@ static void	check_walls(t_data *data)
 				error_message("invalid character", data);
 			if (data->map->map[y][x] == '0')
 			{
-				if (wall_or_floor(data, (y - 1), x))
+				if (y != 0 && wall_or_floor(data, (y - 1), x))
 					error_message("Map is not surrounded by walls", data);
 				else if (wall_or_floor(data, (y + 1), x))
 					error_message("Map is not surrounded by walls", data);
