@@ -1,17 +1,14 @@
-/* ************************************************************************************** */
-/*                                                                                        */
-/*                                                                   :::      ::::::::    */
-/*   cub3d.h                                                       :+:      :+:    :+:    */
-/*                                                               +:+ +:+
-	+:+      */
-/*   By: irfancemekmen <irfancemekmen@student.42istanbu        +#+  +:+
-	+#+         */
-/*                                                           +#+#+#+#+#+
-	+#+            */
-/*   Created: 0005/11/21 12:39:29 by men                          #+#    #+#              */
-/*   Updated: 2025/12/03 14:22:52 by irfancemekm                 ###   ########.tr        */
-/*                                                                                        */
-/* ************************************************************************************** */
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   cub3d.h                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: iekmen <iekmen@student.42kocaeli.com.tr    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/12/04 13:01:09 by iekmen            #+#    #+#             */
+/*   Updated: 2025/12/04 13:05:28 by iekmen           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #ifndef CUB3D_H
 # define CUB3D_H
@@ -95,33 +92,6 @@ typedef struct s_keys
 	int				right;
 }					t_keys;
 
-// typedef struct s_ray
-// {
-// 	double		cam_x;
-// 	double		ray_dir_x;
-// 	double		ray_dir_y;
-// 	int			map_x;
-// 	int			map_y;
-// 	double		delta_dist_x;
-// 	double		delta_dist_y;
-// 	int			hit;
-// 	int			step_x;
-// 	int			step_y;
-// 	double		side_dist_x;
-// 	double		side_dist_y;
-// 	int			side;
-// 	double		perp_wall_dist;
-// 	int			line_height;
-// 	int			draw_start;
-// 	int			draw_end;
-// 	double		wall_x;
-// 	int			tex_x;
-// 	int			tex_y;
-// 	double		tex_pos;
-// 	double		tex_step;
-// 	int			tex_num;
-// }				t_ray;
-
 typedef struct s_data
 {
 	t_map			*map;
@@ -135,40 +105,29 @@ typedef struct s_data
 # include "raycasting.h"
 
 void				error_message(char *message, t_data *data);
-
 void				is_valid_map(char *filename, t_data *data);
 int					floor_or_color(t_data *data, char *line, int *flag);
-
 char				*get_next_line(int fd, int flag);
-
 void				*ft_malloc(size_t size);
 void				free_list(void);
-
 int					fc_atoi(const char *str, t_data *data, int *flag);
-
 void				get_map(const char *filename, t_data *data);
-
-// utils
 int					check_all_character(char c);
 int					wall_or_floor(t_data *data, int y, int x);
 int					is_need_trim(char *line);
 t_malloc			**ptr_struct(void);
-
 int					key_press(int keycode, t_data *data);
 int					key_release(int keycode, t_data *data);
 int					close_window(t_data *data);
 int					game_loop(t_data *data);
 void				render(t_data *data);
-
 void				init_mlx(t_data *data);
 int					key_press(int keycode, t_data *data);
 int					key_release(int keycode, t_data *data);
 int					close_window(t_data *data);
 int					game_loop(t_data *data);
-
 void				move_player(t_data *data, int keycode);
 void				init_player(t_data *data);
-
 int					create_rgb(int r, int g, int b);
 int					set_direction(t_data *data, char *line);
 char				*set_texture(char *line);

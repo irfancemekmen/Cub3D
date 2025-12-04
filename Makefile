@@ -1,7 +1,7 @@
 NAME = cub3d
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror -g
+CFLAGS = -Wall -Wextra -Werror
 LIBS = -Lmlx_linux -lmlx -lXext -lX11 -lm -lz
 
 SRC_DIR = src/
@@ -23,7 +23,7 @@ SRC_FILES = main.c								\
 			mlx_part/init_mlx.c					\
 			mlx_part/mlx_utils.c				\
 			mlx_part/move_player.c				\
-			mlx_part/move_player_v2.c				\
+			mlx_part/move_player_v2.c			\
 			mlx_part/raycasting.c				\
 			mlx_part/set_draw_color.c			\
 			mlx_part/set_player.c
