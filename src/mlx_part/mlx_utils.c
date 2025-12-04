@@ -6,7 +6,7 @@
 /*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/21 14:12:50 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/04 12:33:26 by meaydino         ###   ########.fr       */
+/*   Updated: 2025/12/04 13:13:02 by meaydino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ int	key_release(int keycode, t_data *data)
 
 int	close_window(t_data *data)
 {
-	error_message("", data);
+	error_message("The game has ended", data, 0);
 	return (1);
 }
 

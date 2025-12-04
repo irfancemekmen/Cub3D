@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init_mlx.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: iekmen <iekmen@student.42kocaeli.com.tr    +#+  +:+       +#+        */
+/*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 12:59:02 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/04 12:59:03 by iekmen           ###   ########.fr       */
+/*   Updated: 2025/12/04 13:14:36 by meaydino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,7 @@ static void	init_mlx_v2(t_data *data)
 			data->xpm->ea_texture, &y, &x);
 	if (!data->mlx->no_xpm || !data->mlx->so_xpm
 		|| !data->mlx->we_xpm || !data->mlx->ea_xpm)
-		error_message("mlx_xpm_image failed", data);
+		error_message("mlx_xpm_image failed", data, 1);
 	load_textures(data);
 	init_player(data);
 	render(data);
@@ -82,7 +82,7 @@ void	init_mlx(t_data *data)
 	mlx->img_data = mlx_get_data_addr(mlx->image, &mlx->bbp, &mlx->size_line,
 			&mlx->endian);
 	if (!mlx->mlx_ptr || !mlx->win_ptr || !mlx->image || !mlx->img_data)
-		error_message("mlx functions failed", data);
+		error_message("mlx functions failed", data, 1);
 	data->xpm->rgb_ceiling = create_rgb(data->xpm->ceiling[0],
 			data->xpm->ceiling[1], data->xpm->ceiling[2]);
 	data->xpm->rgb_floor = create_rgb(data->xpm->floor[0],

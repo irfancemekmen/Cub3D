@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   map_checker.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: iekmen <iekmen@student.42kocaeli.com.tr    +#+  +:+       +#+        */
+/*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 12:59:14 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/04 12:59:15 by iekmen           ###   ########.fr       */
+/*   Updated: 2025/12/04 13:14:26 by meaydino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ static void	map_len_process(char *line, t_data *data, int fd)
 	{
 		free(line);
 		get_next_line(fd, 1);
-		error_message("Map must be last section!", data);
+		error_message("Map must be last section!", data, 1);
 	}
 	if ((int)ft_strlen(line) > data->map->width)
 		data->map->width = ft_strlen(line);
@@ -55,7 +55,7 @@ static int	handle_before_map(char **line, t_data *data, int *flag, int fd)
 		free(*line);
 		*line = get_next_line(fd, *flag);
 		if (*flag)
-			error_message("RGB error", data);
+			error_message("RGB error", data, 1);
 		return (1);
 	}
 	return (0);
@@ -92,13 +92,13 @@ void	is_valid_map(char *filename, t_data *data)
 
 	filelen = ft_strlen(filename);
 	if (filelen < 5)
-		error_message("Invalid map filename.", data);
+		error_message("Invalid map filename.", data, 1);
 	line = ft_strchr(filename, '.');
 	if (!line || ft_strcmp(line, ".cub") != 0)
-		error_message("Invalid map file extension. Expected .cub", data);
+		error_message("Invalid map file extension. Expected .cub", data, 1);
 	fd = open(filename, O_RDONLY);
 	if (fd < 0)
-		error_message("Failed to open map file", data);
+		error_message("Failed to open map file", data, 1);
 	map_len_check(fd, data);
 	close(fd);
 }

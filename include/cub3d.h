@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: iekmen <iekmen@student.42kocaeli.com.tr    +#+  +:+       +#+        */
+/*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 13:01:09 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/04 13:05:28 by iekmen           ###   ########.fr       */
+/*   Updated: 2025/12/04 13:15:34 by meaydino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,7 +104,7 @@ typedef struct s_data
 
 # include "raycasting.h"
 
-void				error_message(char *message, t_data *data);
+void				error_message(char *message, t_data *data, int flag);
 void				is_valid_map(char *filename, t_data *data);
 int					floor_or_color(t_data *data, char *line, int *flag);
 char				*get_next_line(int fd, int flag);

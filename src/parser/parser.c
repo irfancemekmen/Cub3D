@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: iekmen <iekmen@student.42kocaeli.com.tr    +#+  +:+       +#+        */
+/*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 12:58:41 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/04 12:58:42 by iekmen           ###   ########.fr       */
+/*   Updated: 2025/12/04 13:18:20 by meaydino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,17 +27,17 @@ static void	check_walls(t_data *data)
 		while (data->map->map[y][++x])
 		{
 			if (check_all_character(data->map->map[y][x]))
-				error_message("invalid character", data);
+				error_message("invalid character", data, 1);
 			if (data->map->map[y][x] == '0')
 			{
 				if (y != 0 && wall_or_floor(data, (y - 1), x))
-					error_message("Map is not surrounded by walls", data);
+					error_message("Map is not surrounded by walls", data, 1);
 				else if (wall_or_floor(data, (y + 1), x))
-					error_message("Map is not surrounded by walls", data);
+					error_message("Map is not surrounded by walls", data, 1);
 				else if (wall_or_floor(data, y, (x - 1)))
-					error_message("Map is not surrounded by walls", data);
+					error_message("Map is not surrounded by walls", data, 1);
 				else if (wall_or_floor(data, y, (x + 1)))
-					error_message("Map is not surrounded by walls", data);
+					error_message("Map is not surrounded by walls", data, 1);
 			}
 		}
 	}
@@ -61,7 +61,7 @@ static void	player_position(t_data *data)
 			{
 				player_count++;
 				if (player_count != 1)
-					error_message("Map must have one player position", data);
+					error_message("Map must have one player position", data, 1);
 				data->player->player_x = (float)x + 0.5;
 				data->player->player_y = (float)y + 0.5;
 				data->player->player_dir = data->map->map[y][x];
@@ -69,7 +69,7 @@ static void	player_position(t_data *data)
 		}
 	}
 	if (player_count == 0)
-		error_message("Map must have exactly one player position", data);
+		error_message("Map must have exactly one player position", data, 1);
 }
 
 static void	fill_line_into_map(char *line, t_data *data, int i)
@@ -124,9 +124,9 @@ void	get_map(const char *filename, t_data *data)
 
 	fd = open(filename, O_RDONLY);
 	if (fd < 0)
-		error_message("Failed to open map file", data);
-	data->map->map = (char **)ft_malloc(sizeof(char *)
-			* (data->map->height + 1));
+		error_message("Failed to open map file", data, 1);
+	data->map->map = (char **)ft_malloc(sizeof(char *) * (data->map->height
+				+ 1));
 	read_map_line(fd, data);
 	check_walls(data);
 	player_position(data);

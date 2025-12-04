@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: iekmen <iekmen@student.42kocaeli.com.tr    +#+  +:+       +#+        */
+/*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 12:58:36 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/04 12:58:37 by iekmen           ###   ########.fr       */
+/*   Updated: 2025/12/04 13:15:21 by meaydino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ static void	fc_atoi_util(int *res, const char **str, t_data *data)
 		(*str)++;
 	}
 	else
-		error_message("Not digit!", data);
+		error_message("Not digit!", data, 1);
 }
 
 int	fc_atoi(const char *str, t_data *data, int *flag)

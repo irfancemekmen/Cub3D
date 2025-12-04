@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: iekmen <iekmen@student.42kocaeli.com.tr    +#+  +:+       +#+        */
+/*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 12:59:24 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/04 12:59:25 by iekmen           ###   ########.fr       */
+/*   Updated: 2025/12/04 13:18:09 by meaydino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,9 +42,15 @@ static void	init_data(t_data **data)
 	(*data)->keys = (t_keys *)ft_malloc(sizeof(t_keys));
 }
 
-void	error_message(char *message, t_data *data)
+static void	error_message_utils(int flag)
 {
-	ft_putstr_fd("Error: ", 2);
+	if (flag)
+		ft_putstr_fd("Error: ", 2);
+}
+
+void	error_message(char *message, t_data *data, int flag)
+{
+	error_message_utils(flag);
 	ft_putendl_fd(message, 2);
 	if (data)
 	{
@@ -76,7 +82,7 @@ int	main(int ac, char **av)
 	t_data	*data;
 
 	if (ac != 2)
-		error_message("Usage: ./cub3d <map.cub>", NULL);
+		error_message("Usage: ./cub3d <map.cub>", NULL, 1);
 	init_data(&data);
 	is_valid_map(av[1], data);
 	get_map(av[1], data);
