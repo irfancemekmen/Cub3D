@@ -6,7 +6,7 @@
 /*   By: iekmen <iekmen@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/24 15:27:19 by iekmen            #+#    #+#             */
-/*   Updated: 2025/11/24 15:33:43 by iekmen           ###   ########.fr       */
+/*   Updated: 2025/12/04 13:20:03 by iekmen           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ int	get_texture_color(t_data *data, int tex_num, int tex_x, int tex_y)
 {
 	int	pixel_index;
 
-	if (tex_num < 0 || tex_num > 3 || tex_y < 0 || tex_y < 0
+	if (tex_num < 0 || tex_num > 3 || tex_x < 0 || tex_y < 0
 		|| tex_x >= data->mlx->texture[tex_num].width
 		|| tex_y >= data->mlx->texture[tex_num].height)
 		return (0x000000);
