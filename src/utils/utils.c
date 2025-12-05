@@ -6,7 +6,7 @@
 /*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 12:58:36 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/04 13:15:21 by meaydino         ###   ########.fr       */
+/*   Updated: 2025/12/05 15:58:12 by meaydino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ int	fc_atoi(const char *str, t_data *data, int *flag)
 	res = 0;
 	while ((*str >= 9 && *str <= 13) || *str == 32)
 		str++;
-	if (*str == '-')
+	if (*str == '-' || *str == ',')
 	{
 		(*flag) = 1;
 		return (-1);

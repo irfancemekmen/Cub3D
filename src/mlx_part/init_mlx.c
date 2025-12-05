@@ -6,7 +6,7 @@
 /*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 12:59:02 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/04 13:14:36 by meaydino         ###   ########.fr       */
+/*   Updated: 2025/12/05 16:17:52 by meaydino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,16 +50,20 @@ static void	init_mlx_v2(t_data *data)
 	int	x;
 	int	y;
 
-	data->mlx->no_xpm = mlx_xpm_file_to_image(data->mlx->mlx_ptr,
-			data->xpm->no_texture, &y, &x);
-	data->mlx->so_xpm = mlx_xpm_file_to_image(data->mlx->mlx_ptr,
-			data->xpm->so_texture, &y, &x);
-	data->mlx->we_xpm = mlx_xpm_file_to_image(data->mlx->mlx_ptr,
-			data->xpm->we_texture, &y, &x);
-	data->mlx->ea_xpm = mlx_xpm_file_to_image(data->mlx->mlx_ptr,
-			data->xpm->ea_texture, &y, &x);
-	if (!data->mlx->no_xpm || !data->mlx->so_xpm
-		|| !data->mlx->we_xpm || !data->mlx->ea_xpm)
+	if (data->xpm->no_texture && data->xpm->so_texture && data->xpm->ea_texture
+		&& data->xpm->we_texture)
+	{
+		data->mlx->no_xpm = mlx_xpm_file_to_image(data->mlx->mlx_ptr,
+				data->xpm->no_texture, &y, &x);
+		data->mlx->so_xpm = mlx_xpm_file_to_image(data->mlx->mlx_ptr,
+				data->xpm->so_texture, &y, &x);
+		data->mlx->we_xpm = mlx_xpm_file_to_image(data->mlx->mlx_ptr,
+				data->xpm->we_texture, &y, &x);
+		data->mlx->ea_xpm = mlx_xpm_file_to_image(data->mlx->mlx_ptr,
+				data->xpm->ea_texture, &y, &x);
+	}
+	if (!data->mlx->no_xpm || !data->mlx->so_xpm || !data->mlx->we_xpm
+		|| !data->mlx->ea_xpm)
 		error_message("mlx_xpm_image failed", data, 1);
 	load_textures(data);
 	init_player(data);
@@ -85,7 +89,7 @@ void	init_mlx(t_data *data)
 		error_message("mlx functions failed", data, 1);
 	data->xpm->rgb_ceiling = create_rgb(data->xpm->ceiling[0],
 			data->xpm->ceiling[1], data->xpm->ceiling[2]);
-	data->xpm->rgb_floor = create_rgb(data->xpm->floor[0],
-			data->xpm->floor[1], data->xpm->floor[2]);
+	data->xpm->rgb_floor = create_rgb(data->xpm->floor[0], data->xpm->floor[1],
+			data->xpm->floor[2]);
 	init_mlx_v2(data);
 }

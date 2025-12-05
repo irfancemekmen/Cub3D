@@ -6,7 +6,7 @@
 /*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 12:58:41 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/04 13:18:20 by meaydino         ###   ########.fr       */
+/*   Updated: 2025/12/05 16:13:41 by meaydino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,7 @@ static void	player_position(t_data *data)
 				|| data->map->map[y][x] == 'E' || data->map->map[y][x] == 'W')
 			{
 				player_count++;
-				if (player_count != 1)
+				if (player_count != 1 || x == 0 || y == 0 || !data->map->map[y][x + 1] || y == data->map->height - 1)
 					error_message("Map must have one player position", data, 1);
 				data->player->player_x = (float)x + 0.5;
 				data->player->player_y = (float)y + 0.5;

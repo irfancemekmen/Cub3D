@@ -6,7 +6,7 @@
 /*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 12:59:14 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/04 13:14:26 by meaydino         ###   ########.fr       */
+/*   Updated: 2025/12/05 16:09:28 by meaydino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,8 @@ static void	map_len_process(char *line, t_data *data, int fd)
 	}
 	if ((int)ft_strlen(line) > data->map->width)
 		data->map->width = ft_strlen(line);
-	data->map->height++;
+	if (line[0] != '\n')
+		data->map->height++;
 }
 
 static int	handle_before_map(char **line, t_data *data, int *flag, int fd)

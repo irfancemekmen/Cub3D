@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   set_f_c.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: iekmen <iekmen@student.42kocaeli.com.tr    +#+  +:+       +#+        */
+/*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 12:59:11 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/04 12:59:12 by iekmen           ###   ########.fr       */
+/*   Updated: 2025/12/05 15:56:22 by meaydino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ static int	rgb_control(int rgb, int *flag)
 
 static void	set_floor(t_data *data, char *line, int *flag)
 {
+	line++;
 	line++;
 	data->xpm->floor[0] = fc_atoi(line, data, flag);
 	if (data->xpm->floor[0] == -1 || rgb_control(data->xpm->floor[0], flag))
@@ -43,6 +44,7 @@ static void	set_floor(t_data *data, char *line, int *flag)
 static void	set_ceiling(t_data *data, char *line, int *flag)
 {
 	line++;
+	line++;
 	data->xpm->ceiling[0] = fc_atoi(line, data, flag);
 	if (data->xpm->ceiling[0] == -1 || rgb_control(data->xpm->ceiling[0], flag))
 		return ;
@@ -61,12 +63,12 @@ static void	set_ceiling(t_data *data, char *line, int *flag)
 
 int	floor_or_color(t_data *data, char *line, int *flag)
 {
-	if (!ft_strncmp(line, "F", 1))
+	if (!ft_strncmp(line, "F ", 2))
 	{
 		set_floor(data, line, flag);
 		return (1);
 	}
-	else if (!ft_strncmp(line, "C", 1))
+	else if (!ft_strncmp(line, "C ", 2))
 	{
 		set_ceiling(data, line, flag);
 		return (1);
@@ -76,25 +78,25 @@ int	floor_or_color(t_data *data, char *line, int *flag)
 
 int	set_direction(t_data *data, char *line)
 {
-	if (!ft_strncmp(line, "NO", 2))
+	if (!ft_strncmp(line, "NO ", 3) && !data->xpm->no_texture)
 	{
 		line += 3;
 		data->xpm->no_texture = set_texture(line);
 		return (1);
 	}
-	else if (!ft_strncmp(line, "SO", 2))
+	else if (!ft_strncmp(line, "SO ", 3) && !data->xpm->so_texture)
 	{
 		line += 3;
 		data->xpm->so_texture = set_texture(line);
 		return (1);
 	}
-	else if (!ft_strncmp(line, "WE", 2))
+	else if (!ft_strncmp(line, "WE ", 3) && !data->xpm->we_texture)
 	{
 		line += 3;
 		data->xpm->we_texture = set_texture(line);
 		return (1);
 	}
-	else if (!ft_strncmp(line, "EA", 2))
+	else if (!ft_strncmp(line, "EA ", 3) && !data->xpm->ea_texture)
 	{
 		line += 3;
 		data->xpm->ea_texture = set_texture(line);
