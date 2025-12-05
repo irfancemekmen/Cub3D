@@ -6,7 +6,7 @@
 /*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 12:59:11 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/05 15:56:22 by meaydino         ###   ########.fr       */
+/*   Updated: 2025/12/05 17:04:34 by meaydino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,24 +21,37 @@ static int	rgb_control(int rgb, int *flag)
 	return (1);
 }
 
+#include <stdio.h>
+
 static void	set_floor(t_data *data, char *line, int *flag)
 {
+	int	i;
+
+	i = 0;
 	line++;
-	line++;
-	data->xpm->floor[0] = fc_atoi(line, data, flag);
-	if (data->xpm->floor[0] == -1 || rgb_control(data->xpm->floor[0], flag))
-		return ;
-	while (*line != ',')
-		line++;
-	data->xpm->floor[1] = fc_atoi(line + 1, data, flag);
-	if (data->xpm->floor[1] == -1 || rgb_control(data->xpm->floor[1], flag))
-		return ;
-	line++;
-	while (*line != ',')
-		line++;
-	data->xpm->floor[2] = fc_atoi(line + 1, data, flag);
-	if (data->xpm->floor[2] == -1 || rgb_control(data->xpm->floor[2], flag))
-		return ;
+	while (*line)
+	{
+		while (*line == ' ')
+			line++;
+		if (*line && *line >= '0' && *line <= '9')
+			data->xpm->floor[i] = fc_atoi(line, data, flag);
+		while (*line && *line != ',')
+			line++;
+		if (*line && *line == ',')
+			line++;
+		i++;
+	}
+	i = 0;
+	while (i < 3)
+	{
+		if (data->xpm->floor[i] == -1 || rgb_control(data->xpm->floor[i], flag))
+		{
+			(*flag) = 1;
+			return ;
+		}
+		i++;
+	}
+
 }
 
 static void	set_ceiling(t_data *data, char *line, int *flag)

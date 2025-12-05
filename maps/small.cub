@@ -1,8 +1,10 @@
 NO textures/no.xpm
 SO textures/so.xpm
+EA textures/ea.xpm
+WE textures/we.xpm
 
 C 225,30,100
-F 25,100,0
+F 1,300a,1
 
 111111
 1000011

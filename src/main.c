@@ -6,7 +6,7 @@
 /*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 12:59:24 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/05 16:10:58 by meaydino         ###   ########.fr       */
+/*   Updated: 2025/12/05 17:02:20 by meaydino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,12 +30,12 @@ static void	init_data(t_data **data)
 	(*data)->xpm->so_texture = NULL;
 	(*data)->xpm->we_texture = NULL;
 	(*data)->xpm->ea_texture = NULL;
-	(*data)->xpm->floor[0] = 0;
-	(*data)->xpm->floor[1] = 0;
-	(*data)->xpm->floor[2] = 0;
-	(*data)->xpm->ceiling[0] = 0;
-	(*data)->xpm->ceiling[1] = 0;
-	(*data)->xpm->ceiling[2] = 0;
+	(*data)->xpm->floor[0] = -1;
+	(*data)->xpm->floor[1] = -1;
+	(*data)->xpm->floor[2] = -1;
+	(*data)->xpm->ceiling[0] = -1;
+	(*data)->xpm->ceiling[1] = -1;
+	(*data)->xpm->ceiling[2] = -1;
 	(*data)->mlx = (t_mlx *)ft_malloc(sizeof(t_mlx));
 	(*data)->mlx->mlx_ptr = NULL;
 	(*data)->vector = (t_vector *)ft_malloc(sizeof(t_vector));
