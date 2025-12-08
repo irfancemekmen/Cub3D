@@ -6,7 +6,7 @@
 /*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 12:59:14 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/05 16:09:28 by meaydino         ###   ########.fr       */
+/*   Updated: 2025/12/08 13:11:25 by meaydino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ static void	map_len_process(char *line, t_data *data, int fd)
 	{
 		free(line);
 		get_next_line(fd, 1);
-		error_message("Map must be last section!", data, 1);
+		error_message("CUB3D cannot be started", data, 1);
 	}
 	if ((int)ft_strlen(line) > data->map->width)
 		data->map->width = ft_strlen(line);
@@ -56,7 +56,7 @@ static int	handle_before_map(char **line, t_data *data, int *flag, int fd)
 		free(*line);
 		*line = get_next_line(fd, *flag);
 		if (*flag)
-			error_message("RGB error", data, 1);
+			error_message("CUB3D cannot be started", data, 1);
 		return (1);
 	}
 	return (0);
@@ -102,4 +102,8 @@ void	is_valid_map(char *filename, t_data *data)
 		error_message("Failed to open map file", data, 1);
 	map_len_check(fd, data);
 	close(fd);
+	if (data->xpm->floor[0] == -1 || data->xpm->ceiling[0] == -1
+		|| !data->xpm->ea_texture || !data->xpm->no_texture
+		|| !data->xpm->so_texture || !data->xpm->we_texture)
+		error_message("CUB3D cannot be started", data, 1);
 }

@@ -6,7 +6,7 @@
 /*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 12:58:41 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/05 16:13:41 by meaydino         ###   ########.fr       */
+/*   Updated: 2025/12/08 13:39:24 by meaydino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,46 +30,17 @@ static void	check_walls(t_data *data)
 				error_message("invalid character", data, 1);
 			if (data->map->map[y][x] == '0')
 			{
-				if (y != 0 && wall_or_floor(data, (y - 1), x))
-					error_message("Map is not surrounded by walls", data, 1);
+				if (y == 0 || wall_or_floor(data, (y - 1), x))
+					error_message("Map is not surrounded by wallsa", data, 1);
 				else if (wall_or_floor(data, (y + 1), x))
-					error_message("Map is not surrounded by walls", data, 1);
-				else if (wall_or_floor(data, y, (x - 1)))
-					error_message("Map is not surrounded by walls", data, 1);
+					error_message("Map is not surrounded by wallsb", data, 1);
+				else if (x == 0 || wall_or_floor(data, y, (x - 1)))
+					error_message("Map is not surrounded by wallsc", data, 1);
 				else if (wall_or_floor(data, y, (x + 1)))
-					error_message("Map is not surrounded by walls", data, 1);
+					error_message("Map is not surrounded by wallsd", data, 1);
 			}
 		}
 	}
-}
-
-static void	player_position(t_data *data)
-{
-	int	y;
-	int	x;
-	int	player_count;
-
-	y = -1;
-	player_count = 0;
-	while (data->map->map[++y])
-	{
-		x = -1;
-		while (data->map->map[y][++x])
-		{
-			if (data->map->map[y][x] == 'N' || data->map->map[y][x] == 'S'
-				|| data->map->map[y][x] == 'E' || data->map->map[y][x] == 'W')
-			{
-				player_count++;
-				if (player_count != 1 || x == 0 || y == 0 || !data->map->map[y][x + 1] || y == data->map->height - 1)
-					error_message("Map must have one player position", data, 1);
-				data->player->player_x = (float)x + 0.5;
-				data->player->player_y = (float)y + 0.5;
-				data->player->player_dir = data->map->map[y][x];
-			}
-		}
-	}
-	if (player_count == 0)
-		error_message("Map must have exactly one player position", data, 1);
 }
 
 static void	fill_line_into_map(char *line, t_data *data, int i)

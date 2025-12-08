@@ -6,7 +6,7 @@
 /*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 12:59:11 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/05 17:04:34 by meaydino         ###   ########.fr       */
+/*   Updated: 2025/12/08 12:43:30 by meaydino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,6 @@ static int	rgb_control(int rgb, int *flag)
 	(*flag) = 1;
 	return (1);
 }
-
-#include <stdio.h>
 
 static void	set_floor(t_data *data, char *line, int *flag)
 {
@@ -41,47 +39,54 @@ static void	set_floor(t_data *data, char *line, int *flag)
 			line++;
 		i++;
 	}
-	i = 0;
-	while (i < 3)
+	i = -1;
+	while (++i < 3)
 	{
 		if (data->xpm->floor[i] == -1 || rgb_control(data->xpm->floor[i], flag))
 		{
 			(*flag) = 1;
 			return ;
 		}
-		i++;
 	}
-
 }
 
 static void	set_ceiling(t_data *data, char *line, int *flag)
 {
+	int	i;
+
+	i = -1;
 	line++;
-	line++;
-	data->xpm->ceiling[0] = fc_atoi(line, data, flag);
-	if (data->xpm->ceiling[0] == -1 || rgb_control(data->xpm->ceiling[0], flag))
-		return ;
-	while (*line != ',')
-		line++;
-	data->xpm->ceiling[1] = fc_atoi(line + 1, data, flag);
-	if (data->xpm->ceiling[1] == -1 || rgb_control(data->xpm->ceiling[1], flag))
-		return ;
-	line++;
-	while (*line != ',')
-		line++;
-	data->xpm->ceiling[2] = fc_atoi(line + 1, data, flag);
-	if (data->xpm->ceiling[2] == -1 || rgb_control(data->xpm->ceiling[2], flag))
-		return ;
+	while (*line)
+	{
+		while (*line == ' ')
+			line++;
+		if (*line && *line >= '0' && *line <= '9')
+			data->xpm->ceiling[++i] = fc_atoi(line, data, flag);
+		while (*line && *line != ',')
+			line++;
+		if (*line && *line == ',')
+			line++;
+	}
+	i = -1;
+	while (++i < 3)
+	{
+		if (data->xpm->ceiling[i] == -1 || rgb_control(data->xpm->ceiling[i],
+				flag))
+		{
+			(*flag) = 1;
+			return ;
+		}
+	}
 }
 
 int	floor_or_color(t_data *data, char *line, int *flag)
 {
-	if (!ft_strncmp(line, "F ", 2))
+	if (!ft_strncmp(line, "F ", 2) && data->xpm->floor[0] == -1)
 	{
 		set_floor(data, line, flag);
 		return (1);
 	}
-	else if (!ft_strncmp(line, "C ", 2))
+	else if (!ft_strncmp(line, "C ", 2) && data->xpm->ceiling[0] == -1)
 	{
 		set_ceiling(data, line, flag);
 		return (1);

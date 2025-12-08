@@ -6,7 +6,7 @@
 /*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 13:01:09 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/04 13:15:34 by meaydino         ###   ########.fr       */
+/*   Updated: 2025/12/08 13:05:09 by meaydino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -131,5 +131,6 @@ void				init_player(t_data *data);
 int					create_rgb(int r, int g, int b);
 int					set_direction(t_data *data, char *line);
 char				*set_texture(char *line);
+void				player_position(t_data *data);
 
 #endif
