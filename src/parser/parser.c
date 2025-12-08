@@ -6,7 +6,7 @@
 /*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 12:58:41 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/08 13:39:24 by meaydino         ###   ########.fr       */
+/*   Updated: 2025/12/08 14:28:16 by meaydino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,17 +27,17 @@ static void	check_walls(t_data *data)
 		while (data->map->map[y][++x])
 		{
 			if (check_all_character(data->map->map[y][x]))
-				error_message("invalid character", data, 1);
+				error_message("Invalid character", data, 1);
 			if (data->map->map[y][x] == '0')
 			{
 				if (y == 0 || wall_or_floor(data, (y - 1), x))
-					error_message("Map is not surrounded by wallsa", data, 1);
+					error_message("Map is not surrounded by walls", data, 1);
 				else if (wall_or_floor(data, (y + 1), x))
-					error_message("Map is not surrounded by wallsb", data, 1);
+					error_message("Map is not surrounded by walls", data, 1);
 				else if (x == 0 || wall_or_floor(data, y, (x - 1)))
-					error_message("Map is not surrounded by wallsc", data, 1);
+					error_message("Map is not surrounded by walls", data, 1);
 				else if (wall_or_floor(data, y, (x + 1)))
-					error_message("Map is not surrounded by wallsd", data, 1);
+					error_message("Map is not surrounded by walls", data, 1);
 			}
 		}
 	}
