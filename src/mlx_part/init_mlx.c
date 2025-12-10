@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init_mlx.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
+/*   By: iekmen <iekmen@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 12:59:02 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/08 12:45:38 by meaydino         ###   ########.fr       */
+/*   Updated: 2025/12/10 17:14:08 by iekmen           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,6 @@ static void	init_mlx_v2(t_data *data)
 {
 	load_textures(data);
 	init_player(data);
-	render(data);
 	mlx_hook(data->mlx->win_ptr, 2, 1L << 0, key_press, data);
 	mlx_hook(data->mlx->win_ptr, 3, 1L << 1, key_release, data);
 	mlx_hook(data->mlx->win_ptr, 17, 0, close_window, data);

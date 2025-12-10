@@ -3,14 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   set_player.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
+/*   By: iekmen <iekmen@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 12:58:45 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/08 13:39:43 by meaydino         ###   ########.fr       */
+/*   Updated: 2025/12/10 17:45:53 by iekmen           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/cub3d.h"
+#include "../../libft/libft.h"
 
 static void	init_player_ew(t_data *data)
 {
@@ -49,13 +50,21 @@ void	init_player(t_data *data)
 	else if (data->player->player_dir == 'E' || data->player->player_dir == 'W')
 		init_player_ew(data);
 }
-
+#include <stdio.h>
 static void	player_position_v2(t_data *data, int x, int y, int *player_count)
 {
+	int	width;
+	
+	width = 0;
 	(*player_count)++;
-	if ((*player_count) != 1 || x == 0 || y == 0 || !data->map->map[y][x + 1]
-		|| y == data->map->height - 1 || data->map->map[y + 1][x] == ' ')
-		error_message("Map must have one player position", data, 1);
+	// if ((*player_count) != 1 || x == 0 || y == 0 || !data->map->map[y][x + 1]
+	// 	|| y == data->map->height - 1 || data->map->map[y + 1][x] == ' ')
+	// 	error_message("Map must have one player position", data, 1);
+	width = ft_strlen(data->map->map[y]);
+	if ((data->map->map[y][x + 1] && data->map->map[y][x + 1] == ' ') || (data->map->map[y][x - 1] && data->map->map[y][x - 1] == ' ') || (data->map->map[y + 1] && data->map->map[y + 1][x] == ' ') || (data->map->map[y - 1] && data->map->map[y - 1][x] == ' '))
+		error_message("asd", data, 1);
+	if (x == (width - 2))
+		error_message("Player duvar dibinde olamaz!!!!!!!!!", data, 1);
 	data->player->player_x = (float)x + 0.5;
 	data->player->player_y = (float)y + 0.5;
 	data->player->player_dir = data->map->map[y][x];

@@ -6,7 +6,7 @@
 /*   By: iekmen <iekmen@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 12:58:48 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/04 12:58:49 by iekmen           ###   ########.fr       */
+/*   Updated: 2025/12/10 16:58:35 by iekmen           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,8 +29,7 @@ static void	dda_work(t_data *data, t_ray *ray)
 			ray->map_y += ray->step_y;
 			ray->side = 1;
 		}
-		if (data->map->map[ray->map_y][ray->map_x] == '1'
-			|| data->map->map[ray->map_y][ray->map_x] == ' ')
+		if (data->map->map[ray->map_y][ray->map_x] == '1')
 			ray->hit = 1;
 	}
 }
@@ -86,7 +85,7 @@ void	raycasting(t_data *data)
 		init_ray(data, &ray, x);
 		calcu_side_dist(data, &ray);
 		dda_work(data, &ray);
-		calcu_wall_dist(data, &ray);
+		calcu_wall_dist(&ray);
 		calcu_text_map(data, &ray);
 		draw_vertical(data, x, &ray);
 		x++;

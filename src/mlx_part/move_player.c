@@ -6,7 +6,7 @@
 /*   By: iekmen <iekmen@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 12:58:58 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/04 12:58:59 by iekmen           ###   ########.fr       */
+/*   Updated: 2025/12/10 17:15:14 by iekmen           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,20 +71,4 @@ void	move_player_d(t_data *data)
 		data->player->player_x = new_x;
 		data->player->player_y = new_y;
 	}
-}
-
-void	move_player(t_data *data, int keycode)
-{
-	if (keycode == KEY_W)
-		move_player_w(data);
-	else if (keycode == KEY_S)
-		move_player_s(data);
-	else if (keycode == KEY_A)
-		move_player_a(data);
-	else if (keycode == KEY_D)
-		move_player_d(data);
-	else if (keycode == KEY_RIGHT)
-		move_player_r(data);
-	else if (keycode == KEY_LEFT)
-		move_player_l(data);
 }

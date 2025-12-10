@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   mlx_utils.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
+/*   By: iekmen <iekmen@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/21 14:12:50 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/04 13:13:02 by meaydino         ###   ########.fr       */
+/*   Updated: 2025/12/10 16:58:05 by iekmen           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,17 +59,17 @@ int	close_window(t_data *data)
 int	game_loop(t_data *data)
 {
 	if (data->keys->w)
-		move_player(data, 119);
+		move_player_w(data);
 	if (data->keys->s)
-		move_player(data, 115);
+		move_player_s(data);
 	if (data->keys->a)
-		move_player(data, 97);
+		move_player_a(data);
 	if (data->keys->d)
-		move_player(data, 100);
+		move_player_d(data);
 	if (data->keys->left)
-		move_player(data, 65361);
+		move_player_l(data);
 	if (data->keys->right)
-		move_player(data, 65363);
+		move_player_r(data);
 	render(data);
 	return (0);
 }

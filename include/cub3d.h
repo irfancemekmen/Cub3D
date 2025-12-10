@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
+/*   By: iekmen <iekmen@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 13:01:09 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/10 14:12:15 by meaydino         ###   ########.fr       */
+/*   Updated: 2025/12/10 17:00:17 by iekmen           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -126,7 +126,6 @@ int					key_press(int keycode, t_data *data);
 int					key_release(int keycode, t_data *data);
 int					close_window(t_data *data);
 int					game_loop(t_data *data);
-void				move_player(t_data *data, int keycode);
 void				init_player(t_data *data);
 int					create_rgb(int r, int g, int b);
 int					set_direction(t_data *data, char *line);

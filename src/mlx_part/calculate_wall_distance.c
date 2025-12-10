@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   calculate_wall_distance.c                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
+/*   By: iekmen <iekmen@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 12:59:05 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/10 14:14:53 by meaydino         ###   ########.fr       */
+/*   Updated: 2025/12/10 17:01:44 by iekmen           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,17 +85,15 @@ void	calcu_text_map(t_data *data, t_ray *ray)
 			* ray->ray_dir_x;
 	ray->wall_x -= floor(ray->wall_x);
 	set_texture_mapping(data, ray);
-	{
-		tex_w = data->mlx->texture[ray->tex_num].width;
-		ray->tex_x = (int)(ray->wall_x * (double)tex_w);
-		if (ray->side == 0 && ray->ray_dir_x > 0)
-			ray->tex_x = tex_w - ray->tex_x - 1;
-		if (ray->side == 1 && ray->ray_dir_y < 0)
-			ray->tex_x = tex_w - ray->tex_x - 1;
-	}
+	tex_w = data->mlx->texture[ray->tex_num].width;
+	ray->tex_x = (int)(ray->wall_x * (double)tex_w);
+	if (ray->side == 0 && ray->ray_dir_x > 0)
+		ray->tex_x = tex_w - ray->tex_x - 1;
+	if (ray->side == 1 && ray->ray_dir_y < 0)
+		ray->tex_x = tex_w - ray->tex_x - 1;
 }
 
-void	calcu_wall_dist(t_data *data, t_ray *ray)
+void	calcu_wall_dist(t_ray *ray)
 {
 	if (ray->side == 0)
 		ray->perp_wall_dist = ray->side_dist_x - ray->delta_dist_x;
