@@ -6,13 +6,12 @@
 /*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 12:58:36 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/08 13:39:36 by meaydino         ###   ########.fr       */
+/*   Updated: 2025/12/10 14:13:08 by meaydino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/cub3d.h"
 #include "../../libft/libft.h"
-#include <stdlib.h>
 
 static void	fc_atoi_util(int *res, const char **str, t_data *data)
 {
@@ -74,21 +73,20 @@ int	wall_or_floor(t_data *data, int y, int x)
 
 int	is_need_trim(char *line)
 {
-	int	i;
+	char	*trim;
 
-	i = 0;
-	if (!ft_strncmp(line, "NO ", 3) || !ft_strncmp(line, "SO ", 3)
-		|| !ft_strncmp(line, "WE ", 3) || !ft_strncmp(line, "EA ", 3))
+	trim = skip_spaces(line);
+	if (trim[0] == '\0' || trim[0] == '\n')
 		return (1);
-	else if (!ft_strncmp(line, "F ", 2) || !ft_strncmp(line, "C ", 1))
+	if (!ft_strncmp(trim, "NO", 2))
 		return (1);
-	else if (line[0] == '\n')
+	if (!ft_strncmp(trim, "SO", 2))
 		return (1);
-	else
-	{
-		while (line[i] && line[i] != '\n')
-			i++;
-		line[i] = '\0';
-	}
+	if (!ft_strncmp(trim, "WE", 2))
+		return (1);
+	if (!ft_strncmp(trim, "EA", 2))
+		return (1);
+	if (trim[0] == 'F' || trim[0] == 'C')
+		return (1);
 	return (0);
 }

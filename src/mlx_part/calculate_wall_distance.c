@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   calculate_wall_distance.c                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: iekmen <iekmen@student.42kocaeli.com.tr    +#+  +:+       +#+        */
+/*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 12:59:05 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/08 16:19:26 by iekmen           ###   ########.fr       */
+/*   Updated: 2025/12/10 14:14:53 by meaydino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

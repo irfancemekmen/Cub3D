@@ -6,19 +6,18 @@
 /*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 12:59:11 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/08 12:43:30 by meaydino         ###   ########.fr       */
+/*   Updated: 2025/12/10 14:13:43 by meaydino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/cub3d.h"
 #include "../../libft/libft.h"
 
-static int	rgb_control(int rgb, int *flag)
+char	*skip_spaces(char *line)
 {
-	if (rgb >= 0 && rgb <= 255)
-		return (0);
-	(*flag) = 1;
-	return (1);
+	while (*line == ' ' || *line == '\t')
+		line++;
+	return (line);
 }
 
 static void	set_floor(t_data *data, char *line, int *flag)
@@ -27,26 +26,26 @@ static void	set_floor(t_data *data, char *line, int *flag)
 
 	i = 0;
 	line++;
-	while (*line)
+	while (*line && i < 3)
 	{
-		while (*line == ' ')
-			line++;
-		if (*line && *line >= '0' && *line <= '9')
-			data->xpm->floor[i] = fc_atoi(line, data, flag);
-		while (*line && *line != ',')
-			line++;
-		if (*line && *line == ',')
-			line++;
-		i++;
-	}
-	i = -1;
-	while (++i < 3)
-	{
-		if (data->xpm->floor[i] == -1 || rgb_control(data->xpm->floor[i], flag))
+		if (read_rgb_value(&data->xpm->floor[i], &line, data, flag))
 		{
-			(*flag) = 1;
+			*flag = 1;
 			return ;
 		}
+		if (*flag)
+			return ;
+		if (invalid_after_command(&line))
+		{
+			*flag = 1;
+			return ;
+		}
+		i++;
+	}
+	if (i != 3)
+	{
+		*flag = 1;
+		return ;
 	}
 }
 
@@ -54,28 +53,28 @@ static void	set_ceiling(t_data *data, char *line, int *flag)
 {
 	int	i;
 
-	i = -1;
+	i = 0;
 	line++;
-	while (*line)
+	while (*line && i < 3)
 	{
-		while (*line == ' ')
-			line++;
-		if (*line && *line >= '0' && *line <= '9')
-			data->xpm->ceiling[++i] = fc_atoi(line, data, flag);
-		while (*line && *line != ',')
-			line++;
-		if (*line && *line == ',')
-			line++;
-	}
-	i = -1;
-	while (++i < 3)
-	{
-		if (data->xpm->ceiling[i] == -1 || rgb_control(data->xpm->ceiling[i],
-				flag))
+		if (read_rgb_value(&data->xpm->ceiling[i], &line, data, flag))
 		{
-			(*flag) = 1;
+			*flag = 1;
 			return ;
 		}
+		if (*flag)
+			return ;
+		if (invalid_after_command(&line))
+		{
+			*flag = 1;
+			return ;
+		}
+		i++;
+	}
+	if (i != 3)
+	{
+		*flag = 1;
+		return ;
 	}
 }
 
@@ -96,28 +95,28 @@ int	floor_or_color(t_data *data, char *line, int *flag)
 
 int	set_direction(t_data *data, char *line)
 {
-	if (!ft_strncmp(line, "NO ", 3) && !data->xpm->no_texture)
+	if (line[0] == 'N' && line[1] == 'O' && is_space(line[2])
+		&& !data->xpm->no_texture)
 	{
-		line += 3;
-		data->xpm->no_texture = set_texture(line);
+		data->xpm->no_texture = set_texture(skip_spaces(line + 2));
 		return (1);
 	}
-	else if (!ft_strncmp(line, "SO ", 3) && !data->xpm->so_texture)
+	if (line[0] == 'S' && line[1] == 'O' && is_space(line[2])
+		&& !data->xpm->so_texture)
 	{
-		line += 3;
-		data->xpm->so_texture = set_texture(line);
+		data->xpm->so_texture = set_texture(skip_spaces(line + 2));
 		return (1);
 	}
-	else if (!ft_strncmp(line, "WE ", 3) && !data->xpm->we_texture)
+	if (line[0] == 'W' && line[1] == 'E' && is_space(line[2])
+		&& !data->xpm->we_texture)
 	{
-		line += 3;
-		data->xpm->we_texture = set_texture(line);
+		data->xpm->we_texture = set_texture(skip_spaces(line + 2));
 		return (1);
 	}
-	else if (!ft_strncmp(line, "EA ", 3) && !data->xpm->ea_texture)
+	if (line[0] == 'E' && line[1] == 'A' && is_space(line[2])
+		&& !data->xpm->ea_texture)
 	{
-		line += 3;
-		data->xpm->ea_texture = set_texture(line);
+		data->xpm->ea_texture = set_texture(skip_spaces(line + 2));
 		return (1);
 	}
 	return (0);

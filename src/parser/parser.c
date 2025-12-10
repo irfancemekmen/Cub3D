@@ -6,7 +6,7 @@
 /*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 12:58:41 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/08 14:28:16 by meaydino         ###   ########.fr       */
+/*   Updated: 2025/12/10 14:12:45 by meaydino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,11 +53,10 @@ static void	fill_line_into_map(char *line, t_data *data, int i)
 		data->map->map[i][j] = line[j];
 		j++;
 	}
-	if (data->map->width > (int)ft_strlen(line))
+	if (j < data->map->width)
 	{
-		j = (int)ft_strlen(line);
-		while (j < data->map->width - 1)
-			data->map->map[i][j++] = ' ';
+		data->map->map[i][j] = ' ';
+		j++;
 	}
 	data->map->map[i][j] = '\0';
 }
@@ -77,9 +76,10 @@ static void	read_map_line(int fd, t_data *data)
 			line = get_next_line(fd, 0);
 			continue ;
 		}
-		data->map->map[i] = ft_malloc(sizeof(char) * (data->map->width + 1));
 		if (i < data->map->height)
 		{
+			data->map->map[i] = ft_malloc(sizeof(char) * (data->map->width
+						+ 1));
 			fill_line_into_map(line, data, i);
 			i++;
 		}

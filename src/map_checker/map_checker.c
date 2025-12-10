@@ -6,7 +6,7 @@
 /*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 12:59:14 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/08 14:45:10 by meaydino         ###   ########.fr       */
+/*   Updated: 2025/12/10 13:38:50 by meaydino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,8 +51,11 @@ static void	map_len_process(char *line, t_data *data, int fd)
 
 static int	handle_before_map(char **line, t_data *data, int *flag, int fd)
 {
-	if ((*line)[0] == '\n' || set_direction(data, *line) || floor_or_color(data,
-			*line, flag))
+	char	*trim;
+
+	trim = skip_spaces(*line);
+	if (trim[0] == '\0' || trim[0] == '\n' || set_direction(data, trim)
+		|| floor_or_color(data, trim, flag))
 	{
 		free(*line);
 		*line = get_next_line(fd, *flag);

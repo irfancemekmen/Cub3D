@@ -6,7 +6,7 @@
 /*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 13:01:09 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/08 13:05:09 by meaydino         ###   ########.fr       */
+/*   Updated: 2025/12/10 14:12:15 by meaydino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -132,5 +132,10 @@ int					create_rgb(int r, int g, int b);
 int					set_direction(t_data *data, char *line);
 char				*set_texture(char *line);
 void				player_position(t_data *data);
+char				*skip_spaces(char *line);
+int					invalid_after_command(char **line);
+int					read_rgb_value(int *out, char **line, t_data *data,
+						int *flag);
+int					is_space(char c);
 
 #endif
