@@ -6,7 +6,7 @@
 /*   By: iekmen <iekmen@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 12:59:17 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/04 12:59:18 by iekmen           ###   ########.fr       */
+/*   Updated: 2025/12/11 13:06:26 by iekmen           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,41 +71,13 @@ static char	*ft_line(char *str)
 	return (temp);
 }
 
-static char	*ft_last(char *str)
-{
-	char	*temp;
-	int		i;
-	int		k;
-
-	i = 0;
-	k = 0;
-	while (str[i] && str[i] != '\n')
-		i++;
-	if (!str[i])
-		return (free(str), NULL);
-	temp = malloc(ft_strlen(str) - i + 1);
-	if (!temp)
-		return (free(str), NULL);
-	if (str[i] == '\n')
-		i++;
-	while (str[i])
-		temp[k++] = str[i++];
-	temp[k] = '\0';
-	free(str);
-	return (temp);
-}
-
 char	*get_next_line(int fd, int flag)
 {
 	static char	*str = NULL;
 	char		*temp;
 
 	if (flag)
-	{
-		free(str);
-		str = NULL;
 		return (NULL);
-	}
 	if (fd < 0)
 	{
 		free(str);
@@ -114,8 +86,9 @@ char	*get_next_line(int fd, int flag)
 	}
 	str = ft_read(str, fd);
 	if (!str)
-		return (free(str), str = NULL, NULL);
+		return (NULL);
 	temp = ft_line(str);
-	str = ft_last(str);
+	free(str);
+	str = NULL;
 	return (temp);
 }

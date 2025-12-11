@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   set_player.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
+/*   By: iekmen <iekmen@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 12:58:45 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/11 12:14:47 by meaydino         ###   ########.fr       */
+/*   Updated: 2025/12/11 13:09:16 by iekmen           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,6 +54,8 @@ void	init_player(t_data *data)
 static void	player_position_v2(t_data *data, int x, int y, int *player_count)
 {
 	(*player_count)++;
+	if ((*player_count) != 1)
+		error_message("Map must have exactly one player position", data, 1);
 	if (y == 0 || wall_or_floor(data, (y - 1), x))
 		error_message("Map is not surrounded by walls", data, 1);
 	else if (wall_or_floor(data, (y + 1), x))
