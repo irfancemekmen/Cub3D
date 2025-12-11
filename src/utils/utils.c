@@ -6,7 +6,7 @@
 /*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 12:58:36 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/10 14:13:08 by meaydino         ###   ########.fr       */
+/*   Updated: 2025/12/11 13:27:57 by meaydino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,10 +52,10 @@ int	fc_atoi(const char *str, t_data *data, int *flag)
 
 int	check_all_character(char c)
 {
-	if (c != 'N' && c != 'S' && c != 'W' && c != 'E' && c != '1' && c != '0'
-		&& c != ' ')
-		return (1);
-	return (0);
+	if (c == 'N' || c == 'S' || c == 'W' || c == 'E' || c == '1' || c == '0'
+		|| c == ' ')
+		return (0);
+	return (1);
 }
 
 int	wall_or_floor(t_data *data, int y, int x)
