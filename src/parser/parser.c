@@ -27,17 +27,17 @@ static void	check_walls(t_data *data)
 		while (data->map->map[y][++x])
 		{
 			if (check_all_character(data->map->map[y][x]))
-				error_message("Invalid character", data, 1);
+				error_message("Invalid Map", data, 1);
 			if (data->map->map[y][x] == '0')
 			{
 				if (y == 0 || wall_or_floor(data, (y - 1), x))
-					error_message("Map is not surrounded by walls", data, 1);
+					error_message("Invalid Map", data, 1);
 				else if (wall_or_floor(data, (y + 1), x))
-					error_message("Map is not surrounded by walls", data, 1);
+					error_message("Invalid Map", data, 1);
 				else if (x == 0 || wall_or_floor(data, y, (x - 1)))
-					error_message("Map is not surrounded by walls", data, 1);
+					error_message("Invalid Map", data, 1);
 				else if (wall_or_floor(data, y, (x + 1)))
-					error_message("Map is not surrounded by walls", data, 1);
+					error_message("Invalid Map", data, 1);
 			}
 		}
 	}

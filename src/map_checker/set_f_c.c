@@ -6,7 +6,7 @@
 /*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 12:59:11 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/10 14:13:43 by meaydino         ###   ########.fr       */
+/*   Updated: 2025/12/12 14:01:56 by meaydino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,11 +42,8 @@ static void	set_floor(t_data *data, char *line, int *flag)
 		}
 		i++;
 	}
-	if (i != 3)
-	{
-		*flag = 1;
+	if (set_floor_v2(line, flag, i))
 		return ;
-	}
 }
 
 static void	set_ceiling(t_data *data, char *line, int *flag)
@@ -71,11 +68,8 @@ static void	set_ceiling(t_data *data, char *line, int *flag)
 		}
 		i++;
 	}
-	if (i != 3)
-	{
-		*flag = 1;
+	if (set_ceiling_v2(line, flag, i))
 		return ;
-	}
 }
 
 int	floor_or_color(t_data *data, char *line, int *flag)

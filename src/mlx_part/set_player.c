@@ -57,13 +57,13 @@ static void	player_position_v2(t_data *data, int x, int y, int *player_count)
 	if ((*player_count) != 1)
 		error_message("Map must have exactly one player position", data, 1);
 	if (y == 0 || wall_or_floor(data, (y - 1), x))
-		error_message("Map is not surrounded by walls", data, 1);
+		error_message("Player can not be in this position", data, 1);
 	else if (wall_or_floor(data, (y + 1), x))
-		error_message("Map is not surrounded by walls", data, 1);
+		error_message("Player can not be in this position", data, 1);
 	else if (x == 0 || wall_or_floor(data, y, (x - 1)))
-		error_message("Map is not surrounded by walls", data, 1);
+		error_message("Player can not be in this position", data, 1);
 	else if (wall_or_floor(data, y, (x + 1)))
-		error_message("Map is not surrounded by walls", data, 1);
+		error_message("Player can not be in this position", data, 1);
 	data->player->player_x = (float)x + 0.5;
 	data->player->player_y = (float)y + 0.5;
 	data->player->player_dir = data->map->map[y][x];

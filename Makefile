@@ -18,6 +18,7 @@ SRC_FILES = main.c								\
 			map_checker/set_f_c.c				\
 			utils/utils.c						\
 			utils/utils2.c						\
+			utils/utils3.c						\
 			parser/parser.c						\
 			mlx_part/calculate_wall_distance.c	\
 			mlx_part/init_mlx.c					\

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: iekmen <iekmen@student.42kocaeli.com.tr    +#+  +:+       +#+        */
+/*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 13:01:09 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/10 17:00:17 by iekmen           ###   ########.fr       */
+/*   Updated: 2025/12/12 14:02:37 by meaydino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,6 +92,33 @@ typedef struct s_keys
 	int				right;
 }					t_keys;
 
+typedef struct s_ray
+{
+	double			cam_x;
+	double			ray_dir_x;
+	double			ray_dir_y;
+	int				map_x;
+	int				map_y;
+	double			delta_dist_x;
+	double			delta_dist_y;
+	int				hit;
+	int				step_x;
+	int				step_y;
+	double			side_dist_x;
+	double			side_dist_y;
+	int				side;
+	double			perp_wall_dist;
+	int				line_height;
+	int				draw_start;
+	int				draw_end;
+	double			wall_x;
+	int				tex_x;
+	int				tex_y;
+	double			tex_pos;
+	double			tex_step;
+	int				tex_num;
+}					t_ray;
+
 typedef struct s_data
 {
 	t_map			*map;
@@ -101,8 +128,6 @@ typedef struct s_data
 	t_vector		*vector;
 	t_keys			*keys;
 }					t_data;
-
-# include "raycasting.h"
 
 void				error_message(char *message, t_data *data, int flag);
 void				is_valid_map(char *filename, t_data *data);
@@ -136,5 +161,20 @@ int					invalid_after_command(char **line);
 int					read_rgb_value(int *out, char **line, t_data *data,
 						int *flag);
 int					is_space(char c);
+void				raycasting(t_data *data);
+void				put_pixel(t_data *data, int x, int y, int color);
+int					get_texture_color(t_data *data, int tex_num, int tex_x,
+						int tex_y);
+void				calcu_wall_dist(t_ray *ray);
+void				calcu_text_map(t_data *data, t_ray *ray);
+void				draw_vertical(t_data *data, int x, t_ray *ray);
+void				move_player_r(t_data *data);
+void				move_player_l(t_data *data);
+void				move_player_w(t_data *data);
+void				move_player_s(t_data *data);
+void				move_player_a(t_data *data);
+void				move_player_d(t_data *data);
+int					set_floor_v2(char *line, int *flag, int i);
+int					set_ceiling_v2(char *line, int *flag, int i);
 
 #endif

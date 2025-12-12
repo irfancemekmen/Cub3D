@@ -6,7 +6,7 @@
 /*   By: meaydino <meaydino@student.42kocaeli.com.t +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/21 12:38:27 by iekmen            #+#    #+#             */
-/*   Updated: 2025/12/10 14:13:16 by meaydino         ###   ########.fr       */
+/*   Updated: 2025/12/12 14:04:14 by meaydino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,8 @@ int	read_rgb_value(int *out, char **line, t_data *data, int *flag)
 	if (**line < '0' || **line > '9')
 		return (1);
 	*out = fc_atoi(*line, data, flag);
+	if ((*out) < 0 || (*out) > 255)
+		return (1);
 	while (**line && **line != ',')
 		(*line)++;
 	return (0);
