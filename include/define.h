@@ -26,5 +26,6 @@
 
 # define MOVE_SPEED	0.1
 # define ROT_SPEED	0.05
+# define W_DIST 0.1
 
 #endif

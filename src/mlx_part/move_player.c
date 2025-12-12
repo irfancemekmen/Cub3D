@@ -20,8 +20,10 @@ void	move_player_w(t_data *data)
 
 	new_x = data->player->player_x + data->vector->dir_x * MOVE_SPEED;
 	new_y = data->player->player_y + data->vector->dir_y * MOVE_SPEED;
-	if (data->map->map[(int)new_y][(int)new_x] != '1' &&
-		data->map->map[(int)new_y][(int)new_x] != ' ')
+	if (data->map->map[(int)(new_y + W_DIST)][(int)(new_x + W_DIST)] != '1' &&
+		data->map->map[(int)(new_y - W_DIST)][(int)(new_x - W_DIST)] != '1' &&
+		data->map->map[(int)(new_y + W_DIST)][(int)(new_x - W_DIST)] != '1' &&
+		data->map->map[(int)(new_y - W_DIST)][(int)(new_x + W_DIST)] != '1')
 	{
 		data->player->player_x = new_x;
 		data->player->player_y = new_y;
@@ -35,8 +37,10 @@ void	move_player_s(t_data *data)
 
 	new_x = data->player->player_x - data->vector->dir_x * MOVE_SPEED;
 	new_y = data->player->player_y - data->vector->dir_y * MOVE_SPEED;
-	if (data->map->map[(int)new_y][(int)new_x] != '1' &&
-		data->map->map[(int)new_y][(int)new_x] != ' ')
+	if (data->map->map[(int)(new_y + W_DIST)][(int)(new_x + W_DIST)] != '1' &&
+		data->map->map[(int)(new_y - W_DIST)][(int)(new_x - W_DIST)] != '1' &&
+		data->map->map[(int)(new_y + W_DIST)][(int)(new_x - W_DIST)] != '1' &&
+		data->map->map[(int)(new_y - W_DIST)][(int)(new_x + W_DIST)] != '1')
 	{
 		data->player->player_x = new_x;
 		data->player->player_y = new_y;
@@ -50,8 +54,10 @@ void	move_player_a(t_data *data)
 
 	new_x = data->player->player_x + data->vector->dir_y * MOVE_SPEED;
 	new_y = data->player->player_y - data->vector->dir_x * MOVE_SPEED;
-	if (data->map->map[(int)new_y][(int)new_x] != '1'
-		&& data->map->map[(int)new_y][(int)new_x] != ' ')
+	if (data->map->map[(int)(new_y + W_DIST)][(int)(new_x + W_DIST)] != '1'
+		&& data->map->map[(int)(new_y - W_DIST)][(int)(new_x - W_DIST)] != '1'
+		&& data->map->map[(int)(new_y + W_DIST)][(int)(new_x - W_DIST)] != '1'
+		&& data->map->map[(int)(new_y - W_DIST)][(int)(new_x + W_DIST)] != '1')
 	{
 		data->player->player_x = new_x;
 		data->player->player_y = new_y;
@@ -65,8 +71,10 @@ void	move_player_d(t_data *data)
 
 	new_x = data->player->player_x - data->vector->dir_y * MOVE_SPEED;
 	new_y = data->player->player_y + data->vector->dir_x * MOVE_SPEED;
-	if (data->map->map[(int)new_y][(int)new_x] != '1'
-	&& data->map->map[(int)new_y][(int)new_x] != ' ')
+	if (data->map->map[(int)(new_y + W_DIST)][(int)(new_x + W_DIST)] != '1'
+	&& data->map->map[(int)(new_y - W_DIST)][(int)(new_x - W_DIST)] != '1'
+	&& data->map->map[(int)(new_y + W_DIST)][(int)(new_x - W_DIST)] != '1'
+	&& data->map->map[(int)(new_y - W_DIST)][(int)(new_x + W_DIST)] != '1')
 	{
 		data->player->player_x = new_x;
 		data->player->player_y = new_y;
